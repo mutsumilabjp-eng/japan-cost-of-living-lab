@@ -120,10 +120,12 @@ footer a{color:inherit}
 .petal{position:fixed;top:-20px;width:12px;height:10px;border-radius:10px 0 10px 0;background:#ff9fb0;pointer-events:none;animation:fall linear forwards;z-index:9}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.petal{display:none}}
+.lab-back{display:inline-block;margin:10px 0 4px;font-size:.8rem;font-weight:700;color:var(--indigo);text-decoration:none;background:var(--paper);border:2px solid var(--indigo);border-radius:999px;padding:.25em .8em}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <a class="lab-back" href="https://jcostlab.pages.dev/">← Japan Cost of Living Lab</a>
   <header class="noren" aria-label="Japan Price Guess">
     <svg viewBox="0 0 480 118" preserveAspectRatio="none" aria-hidden="true">
       <rect x="0" y="0" width="480" height="12" fill="#6b4a2b"/>

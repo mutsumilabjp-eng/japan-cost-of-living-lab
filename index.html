@@ -9,6 +9,8 @@
   <meta name="theme-color" content="#172c24">
   <link rel="icon" type="image/png" href="https://jcostlab.pages.dev/assets/avatar.png">
   <title>Japan Cost of Living Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
   <style>
 :root{--paper:#f5efe4;--paper-2:#e9dfcf;--ink:#172c24;--muted:#617068;--rust:#bd5438;--teal:#2d6b6b;--line:#d4c6b0;--white:#fffdf8;--dark:#13251f;--green:#7ca68a}
 *{box-sizing:border-box}
@@ -99,6 +101,22 @@ footer{border-top:1px solid var(--line);padding:38px 24px 44px}
  .section-head{display:block;margin-top:65px}.cards{grid-template-columns:1fr}.card:first-child{grid-column:auto}
  .product-strip{grid-template-columns:1fr;padding:26px;margin-top:75px}.footer-inner{display:block}.footer-links{margin-top:14px}
 }
+.nav-game{font-weight:700;background:#ffd23f;color:#22336b!important;padding:.35em .8em;border-radius:999px;border:2px solid #22336b;text-decoration:none}
+.nav-game:hover{background:#ffc21a}
+.game-strip{margin:28px 0;border-radius:18px;overflow:hidden;border:3px solid #22336b;background:#ffd23f radial-gradient(#ffc21a 1.6px,transparent 1.7px) 0 0/14px 14px;box-shadow:0 6px 0 #22336b}
+.gs-noren{display:block;width:100%;height:40px}
+.gs-body{display:flex;gap:22px;align-items:center;padding:14px 26px 26px}
+.gs-tag{flex:none;width:96px;height:96px;display:grid;place-items:center;font-size:52px;background:#fffdf6;border:3px solid #22336b;border-radius:14px;transform:rotate(-6deg);box-shadow:3px 4px 0 #22336b;animation:gs-sway 3.2s ease-in-out infinite}
+@keyframes gs-sway{50%{transform:rotate(4deg)}}
+.gs-eyebrow{font-weight:800;color:#e8412c;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem}
+.game-strip h2{font-family:'Dela Gothic One',system-ui,sans-serif;color:#22336b;margin:.2em 0 .3em;font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.2}
+.game-strip p{color:#1d2340;margin:0 0 14px}
+.gs-btn{display:inline-block;background:#e8412c;color:#fff!important;font-weight:800;padding:.7em 1.3em;border-radius:999px;text-decoration:none;box-shadow:0 4px 0 #c22f1d}
+.gs-btn:hover{transform:translateY(1px);box-shadow:0 3px 0 #c22f1d}
+@media (max-width:560px){.gs-body{flex-direction:column;text-align:center;padding:10px 18px 22px}}
+@media (prefers-reduced-motion:reduce){.gs-tag{animation:none}}
+.game-bar{display:none}
+@media(max-width:860px){.game-bar{display:block;text-align:center;padding:.55em 1em;background:#ffd23f radial-gradient(#ffc21a 1.4px,transparent 1.5px) 0 0/12px 12px;color:#22336b!important;font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid #22336b}.game-bar b{color:#e8412c}}
 </style>
 </head>
 <body>
@@ -108,11 +126,14 @@ footer{border-top:1px solid var(--line);padding:38px 24px 44px}
       <a class="brand" href="https://jcostlab.pages.dev/"><img src="https://jcostlab.pages.dev/assets/avatar.png" alt="Japan Cost of Living Lab mark"><span>Japan Cost of Living Lab</span></a>
       <div class="nav-links">
         <a href="https://jcostlab.pages.dev/tokyo-move-in-cost-quick-calculator/">Free calculator</a>
+        <a class="nav-game" href="https://jcostlab.pages.dev/price-guess/">🍙 Daily game</a>
         <a href="https://jcostlab.pages.dev/about/">Method</a>
         <a class="button dark" href="https://jcostlab.pages.dev/#japan-cost-update">Get cost updates</a>
       </div>
     </nav>
   </header>
+<a class="game-bar" href="https://jcostlab.pages.dev/price-guess/">🍙 Today’s Tokyo price game — <b>Play</b></a>
+
   <main id="content" class="home">
 <section class="hero">
   <div class="hero-copy">
@@ -132,6 +153,22 @@ footer{border-top:1px solid var(--line);padding:38px 24px 44px}
     <small>Before-keys to day-90 cash stress</small>
     <p>Monthly affordability is only one line. The first transfer and first payday decide whether the plan survives.</p>
 </section>
+<section class="game-strip" aria-label="Today's Japan Price Guess">
+  <svg class="gs-noren" viewBox="0 0 480 60" preserveAspectRatio="none" aria-hidden="true"><rect width="480" height="8" fill="#6b4a2b"/><path d="M0 8H158V52Q79 62 0 52Z" fill="#22336b"/><path d="M161 8H319V54Q240 64 161 54Z" fill="#26397a"/><path d="M322 8H480V52Q401 62 322 52Z" fill="#22336b"/></svg>
+  <div class="gs-body">
+    <div class="gs-tag" aria-hidden="true"><span id="gs-emoji">🍙</span></div>
+    <div class="gs-copy">
+      <div class="gs-eyebrow">Daily game · <span id="gs-day">Day 1</span></div>
+      <h2>How much is <span id="gs-item">this</span> in Tokyo?</h2>
+      <p>One real Tokyo price a day from official statistics. Six guesses. Get within 25% to win.</p>
+      <a class="gs-btn" href="https://jcostlab.pages.dev/price-guess/">Play today’s price →</a>
+    </div>
+  </div>
+</section>
+<script src="https://jcostlab.pages.dev/price-guess/questions.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{try{const Q=window.QUESTIONS;if(!Q)return;const i=Math.max(0,Math.floor((Date.now()+9*3600e3-Date.UTC(2026,11,10))/864e5));const q=Q[i%Q.length];document.getElementById('gs-emoji').textContent=q.emoji;document.getElementById('gs-item').textContent=(/^(A|An|One|Two) /.test(q.item)?q.item.charAt(0).toLowerCase()+q.item.slice(1):q.item);document.getElementById('gs-day').textContent='Day '+(i+1);}catch(e){}});
+</script>
 <section class="trust" aria-label="How the Lab is different">
   <div><strong>90-day view</strong><span>See when cash leaves—not only a monthly average.</span></div>
   <div><strong>Japan-specific</strong><span>Model key money, guarantor fees, setup, and pay timing.</span></div>
