@@ -6,11 +6,11 @@
 <title>Japan Price Guess — How much does it cost in Tokyo?</title>
 <meta name="claude:search" content="A playful daily guessing game about everyday prices in Tokyo, styled like a little Japanese corner shop with a noren curtain, a swinging price tag, a paper receipt and red hanko stamps. Each day shows one item and the player has six coins (tries) to guess its price in yen, with a range bar that narrows. Wordle-style results can be copied and shared.">
 <meta name="description" content="A daily guessing game: how much does everyday life cost in Tokyo? One item a day, six guesses, real official prices.">
-<link rel="canonical" href="https://mutsumilabjp-eng.github.io/japan-cost-of-living-lab/price-guess/">
+<link rel="canonical" href="https://japan-cost-of-living-lab.app1008.workers.dev/price-guess/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="値段当て Japan Price Guess — Can you guess Tokyo prices?">
 <meta property="og:description" content="One everyday item a day. Six coins. How much does it cost in Tokyo?">
-<meta property="og:url" content="https://mutsumilabjp-eng.github.io/japan-cost-of-living-lab/price-guess/">
+<meta property="og:url" content="https://japan-cost-of-living-lab.app1008.workers.dev/price-guess/">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
@@ -182,8 +182,8 @@ footer a{color:inherit}
     <div class="next">
       <h3>Dreaming of Tokyo life?</h3>
       <p>Daily prices are the fun part. Moving in costs much more than the first month's rent.</p>
-      <a href="https://mutsumilabjp-eng.github.io/japan-cost-of-living-lab/tokyo-move-in-cost-quick-calculator/" data-cta="calculator"><i>🧮</i><span><b>Free move-in cost calculator</b><small>See what you pay before you get the keys</small></span></a>
-      <a href="https://mutsumilabjp-eng.github.io/japan-cost-of-living-lab/tokyo-first-90-days-rent-desk/" data-cta="rentdesk"><i>🗝️</i><span><b>Tokyo First 90 Days Rent Desk</b><small>Workbook for your salary, savings and apartment quotes</small></span></a>
+      <a href="https://japan-cost-of-living-lab.app1008.workers.dev/tokyo-move-in-cost-quick-calculator/" data-cta="calculator"><i>🧮</i><span><b>Free move-in cost calculator</b><small>See what you pay before you get the keys</small></span></a>
+      <a href="https://japan-cost-of-living-lab.app1008.workers.dev/tokyo-first-90-days-rent-desk/" data-cta="rentdesk"><i>🗝️</i><span><b>Tokyo First 90 Days Rent Desk</b><small>Workbook for your salary, savings and apartment quotes</small></span></a>
     </div>
   </section>
 
@@ -193,7 +193,7 @@ footer a{color:inherit}
   </details>
 
   <footer>
-    Prices: <span id="source"></span><br>Averages for the Tokyo 23 wards. Real prices vary by shop and area.<br>Made by <a href="https://mutsumilabjp-eng.github.io/japan-cost-of-living-lab/">Japan Cost of Living Lab</a>.
+    Prices: <span id="source"></span><br>Averages for the Tokyo 23 wards. Real prices vary by shop and area.<br>Anonymous play counts only, no cookies or personal data.<br>Made by <a href="https://japan-cost-of-living-lab.app1008.workers.dev/">Japan Cost of Living Lab</a>.
   </footer>
 </div>
 
@@ -223,6 +223,17 @@ footer a{color:inherit}
   $('source').textContent = window.PRICE_SOURCE.label;
 
   const state = load(KEY, { guesses: [], done: false, won: false });
+
+  // 利用数の計測（無作為IDのみ。個人情報・Cookieは使わない）
+  const STATS = 'https://jpg-stats.app1008.workers.dev/';
+  let vid = load('jpg-vid', '');
+  if (!vid) { vid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); save('jpg-vid', vid); }
+  function track(e, extra) {
+    const body = JSON.stringify(Object.assign({ e, d: dayNo, id: vid }, extra || {}));
+    try { if (navigator.sendBeacon && navigator.sendBeacon(STATS, new Blob([body], { type: 'text/plain' }))) return; } catch (err) {}
+    try { fetch(STATS, { method: 'POST', body, keepalive: true, mode: 'no-cors' }); } catch (err) {}
+  }
+  track('view');
 
   function judge(g) {
     const d = (g - q.price) / q.price, a = Math.abs(d);
@@ -337,11 +348,13 @@ footer a{color:inherit}
     if (j.cls === 'hit') { state.done = true; state.won = true; saveStats(true); }
     else if (state.guesses.length >= MAX) { state.done = true; saveStats(false); }
     save(KEY, state);
+    track('guess', { n: state.guesses.length });
+    if (state.done) track(state.won ? 'win' : 'lose', { n: state.guesses.length });
     wiggle(j.cls === 'hit' ? 'bump' : 'shake');
     render(true);
   });
 
-  const SITE = 'https://mutsumilabjp-eng.github.io/japan-cost-of-living-lab/price-guess/';
+  const SITE = 'https://japan-cost-of-living-lab.app1008.workers.dev/price-guess/';
   function shareText() {
     const marks = state.guesses.map(g => judge(g).mark).join(' ');
     const score = state.won ? state.guesses.length + '/' + MAX : 'X/' + MAX;
@@ -359,13 +372,15 @@ footer a{color:inherit}
     $('toWa').href = 'https://wa.me/?text=' + encodeURIComponent(t + '\n' + SITE);
   }
   $('share').addEventListener('click', () => {
-    if (navigator.share) { navigator.share({ text: shareText(), url: SITE }).catch(() => {}); return; }
+    if (navigator.share) { track('share', { x: 'native' }); navigator.share({ text: shareText(), url: SITE }).catch(() => {}); return; }
+    track('share', { x: 'copy' });
     copy();
   });
-  $('copy').addEventListener('click', copy);
+  $('copy').addEventListener('click', () => { track('share', { x: 'copy' }); copy(); });
   $('result').addEventListener('pointerenter', setLinks);
-  $('toX').addEventListener('click', setLinks);
-  $('toWa').addEventListener('click', setLinks);
+  $('toX').addEventListener('click', () => { setLinks(); track('share', { x: 'x' }); });
+  $('toWa').addEventListener('click', () => { setLinks(); track('share', { x: 'wa' }); });
+  document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', () => track('cta', { x: a.dataset.cta })));
 
   render(false);
 }
