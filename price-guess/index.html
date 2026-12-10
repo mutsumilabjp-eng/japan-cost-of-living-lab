@@ -6,11 +6,11 @@
 <title>Japan Price Guess — How much does it cost in Tokyo?</title>
 <meta name="claude:search" content="A playful daily guessing game about everyday prices in Tokyo, styled like a little Japanese corner shop with a noren curtain, a swinging price tag, a paper receipt and red hanko stamps. Each day shows one item and the player has six coins (tries) to guess its price in yen, with a range bar that narrows. Wordle-style results can be copied and shared.">
 <meta name="description" content="A daily guessing game: how much does everyday life cost in Tokyo? One item a day, six guesses, real official prices.">
-<link rel="canonical" href="https://japan-cost-of-living-lab.app1008.workers.dev/price-guess/">
+<link rel="canonical" href="https://jcostlab.pages.dev/price-guess/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="値段当て Japan Price Guess — Can you guess Tokyo prices?">
 <meta property="og:description" content="One everyday item a day. Six coins. How much does it cost in Tokyo?">
-<meta property="og:url" content="https://japan-cost-of-living-lab.app1008.workers.dev/price-guess/">
+<meta property="og:url" content="https://jcostlab.pages.dev/price-guess/">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
@@ -182,8 +182,8 @@ footer a{color:inherit}
     <div class="next">
       <h3>Dreaming of Tokyo life?</h3>
       <p>Daily prices are the fun part. Moving in costs much more than the first month's rent.</p>
-      <a href="https://japan-cost-of-living-lab.app1008.workers.dev/tokyo-move-in-cost-quick-calculator/" data-cta="calculator"><i>🧮</i><span><b>Free move-in cost calculator</b><small>See what you pay before you get the keys</small></span></a>
-      <a href="https://japan-cost-of-living-lab.app1008.workers.dev/tokyo-first-90-days-rent-desk/" data-cta="rentdesk"><i>🗝️</i><span><b>Tokyo First 90 Days Rent Desk</b><small>Workbook for your salary, savings and apartment quotes</small></span></a>
+      <a href="https://jcostlab.pages.dev/tokyo-move-in-cost-quick-calculator/" data-cta="calculator"><i>🧮</i><span><b>Free move-in cost calculator</b><small>See what you pay before you get the keys</small></span></a>
+      <a href="https://jcostlab.pages.dev/tokyo-first-90-days-rent-desk/" data-cta="rentdesk"><i>🗝️</i><span><b>Tokyo First 90 Days Rent Desk</b><small>Workbook for your salary, savings and apartment quotes</small></span></a>
     </div>
   </section>
 
@@ -193,7 +193,7 @@ footer a{color:inherit}
   </details>
 
   <footer>
-    Prices: <span id="source"></span><br>Averages for the Tokyo 23 wards. Real prices vary by shop and area.<br>Anonymous play counts only, no cookies or personal data.<br>Made by <a href="https://japan-cost-of-living-lab.app1008.workers.dev/">Japan Cost of Living Lab</a>.
+    Prices: <span id="source"></span><br>Averages for the Tokyo 23 wards. Real prices vary by shop and area.<br>Anonymous play counts only, no cookies or personal data.<br>Made by <a href="https://jcostlab.pages.dev/">Japan Cost of Living Lab</a>.
   </footer>
 </div>
 
@@ -354,7 +354,7 @@ footer a{color:inherit}
     render(true);
   });
 
-  const SITE = 'https://japan-cost-of-living-lab.app1008.workers.dev/price-guess/';
+  const SITE = 'https://jcostlab.pages.dev/price-guess/';
   function shareText() {
     const marks = state.guesses.map(g => judge(g).mark).join(' ');
     const score = state.won ? state.guesses.length + '/' + MAX : 'X/' + MAX;
