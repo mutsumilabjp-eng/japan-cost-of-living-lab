@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan Price Guess — How much does it cost in Tokyo?</title>
+<meta name="claude:search" content="A playful daily guessing game about everyday prices in Tokyo, styled like a little Japanese corner shop with a noren curtain, a swinging price tag, a paper receipt and red hanko stamps. Each day shows one item and the player has six coins (tries) to guess its price in yen, with a range bar that narrows. Wordle-style results can be copied and shared.">
+<meta name="description" content="A daily guessing game: how much does everyday life cost in Tokyo? One item a day, six guesses, real official prices.">
+<link rel="canonical" href="https://mutsumilabjp-eng.github.io/japan-cost-of-living-lab/price-guess/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="値段当て Japan Price Guess — Can you guess Tokyo prices?">
+<meta property="og:description" content="One everyday item a day. Six coins. How much does it cost in Tokyo?">
+<meta property="og:url" content="https://mutsumilabjp-eng.github.io/japan-cost-of-living-lab/price-guess/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE  playful, warm, a little cheeky — a corner shop that loves you
+IDEA   a Japanese dagashi / corner shop counter: noren curtain, a hanging price tag, a receipt, hanko stamps, coins
+PICTURE the swinging price tag with the item, under the noren
+COLOUR shop-sign yellow ground, indigo noren, tomato-red stamps, white paper
+TYPE   Dela Gothic One for signs and prices, M PLUS Rounded 1c for everything else
+*/
+:root{--sun:#ffd23f;--sun2:#ffc21a;--indigo:#22336b;--indigo2:#1a2754;--red:#e8412c;--red2:#c22f1d;--paper:#fffdf6;--ink:#1d2340;--soft:#5b6185;--mint:#2fb380;--line:#ead9a6;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--sun) radial-gradient(rgba(255,255,255,.35) 1.6px,transparent 1.7px) 0 0/22px 22px;color:var(--ink);font:500 16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 56px}
+/* noren */
+.noren{position:relative;height:118px;margin:0 -16px}
+.noren svg{position:absolute;inset:0;width:100%;height:100%}
+.noren h1{position:absolute;left:0;right:0;top:22px;margin:0;text-align:center;font:400 2.1rem/1 "Dela Gothic One",sans-serif;color:#fff;letter-spacing:.06em;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.noren p{position:absolute;left:0;right:0;top:66px;margin:0;text-align:center;color:#cfd6ff;font-weight:700;font-size:.9rem}
+/* tag */
+.stage{position:relative;display:flex;justify-content:center;padding:30px 0 22px}
+.string{position:absolute;top:0;left:50%;width:2px;height:34px;background:var(--indigo);transform:translateX(-1px)}
+.tag{position:relative;width:min(300px,86%);background:var(--paper);border-radius:22px 22px 26px 26px;padding:34px 18px 20px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.12),0 2px 0 var(--line) inset;transform-origin:50% -4px;animation:swing 2.6s ease-in-out .2s 1 both}
+.tag::before{content:"";position:absolute;top:12px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--sun);box-shadow:inset 0 2px 0 rgba(0,0,0,.18)}
+.tag.bump{animation:bump .5s ease}
+.tag.shake{animation:shake .45s ease}
+.emo{font-size:5rem;line-height:1.05;display:block;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08))}
+.item{font-weight:800;font-size:1.12rem;line-height:1.3;margin:8px 0 2px;text-wrap:balance}
+.detail{color:var(--soft);font-size:.85rem;margin:0}
+.price{display:inline-block;margin-top:12px;font:400 1.9rem/1 "Dela Gothic One",sans-serif;color:var(--red);background:#fff1ee;border:2px dashed #f3a597;border-radius:12px;padding:8px 16px;transition:transform .3s}
+.price.reveal{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes swing{0%{transform:rotate(-9deg)}25%{transform:rotate(6deg)}50%{transform:rotate(-3deg)}75%{transform:rotate(1.5deg)}100%{transform:rotate(-1deg)}}
+@keyframes shake{0%,100%{transform:rotate(-1deg)}20%{transform:rotate(-7deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+@keyframes bump{0%{transform:rotate(-1deg) scale(1)}40%{transform:rotate(-1deg) scale(1.05)}100%{transform:rotate(-1deg) scale(1)}}
+@keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+/* coins */
+.coins{display:flex;justify-content:center;gap:8px;margin:2px 0 14px}
+.coin{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c9,#f6c443 55%,#d39b16);box-shadow:0 3px 0 #b07f0c;display:grid;place-items:center;font:400 .8rem "Dela Gothic One";color:#9a6a00;transition:.35s}
+.coin.used{background:#f2dd8e;box-shadow:0 1px 0 #d9bb55;color:transparent;transform:translateY(3px) scale(.85);opacity:.55}
+/* range */
+.range{background:var(--paper);border-radius:16px;padding:12px 14px 14px;box-shadow:0 5px 0 rgba(0,0,0,.08);margin-bottom:14px}
+.range p{margin:0 0 10px;font-weight:700;font-size:.92rem;text-align:center}
+.range b{font-family:"Dela Gothic One";font-weight:400;color:var(--indigo)}
+.track{position:relative;height:14px;border-radius:99px;background:#eee6cf}
+.fill{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--mint),#7fd8b4);transition:left .5s,width .5s}
+.pin{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3px solid #fff;background:var(--indigo);box-shadow:0 2px 0 rgba(0,0,0,.2);transition:left .5s}
+.pin.near{background:#f0a400}.pin.hit{background:var(--red)}
+/* input */
+form{display:flex;gap:10px;margin-bottom:16px}
+.yen{position:relative;flex:1}
+.yen span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:400 1.3rem "Dela Gothic One";color:var(--indigo)}
+input{width:100%;font:800 1.35rem "M PLUS Rounded 1c",sans-serif;padding:14px 14px 14px 42px;border:3px solid var(--indigo);border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--indigo)}
+input::placeholder{color:#a9aec8;font-weight:700;font-size:1rem}
+input:focus{outline:3px solid #fff;outline-offset:2px}
+button{font:400 1.15rem "Dela Gothic One",sans-serif;border:0;border-radius:16px;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.go{padding:0 20px;background:var(--red);box-shadow:0 5px 0 var(--red2);transition:transform .08s,box-shadow .08s}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--red2)}
+.go:disabled{background:#c9c3ad;box-shadow:0 5px 0 #aaa38a;cursor:default}
+/* receipt */
+.receipt{background:var(--paper);padding:14px 16px 22px;margin-bottom:6px;position:relative;filter:drop-shadow(0 5px 0 rgba(0,0,0,.08));--z:linear-gradient(-45deg,transparent 7px,var(--paper) 0) 0 100%/14px 14px repeat-x,linear-gradient(45deg,transparent 7px,var(--paper) 0) 0 100%/14px 14px repeat-x}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:linear-gradient(-45deg,transparent 7px,var(--paper) 0) 0 0/14px 14px repeat-x,linear-gradient(45deg,transparent 7px,var(--paper) 0) 0 0/14px 14px repeat-x;transform:scaleY(-1)}
+.receipt h2{margin:0 0 6px;font-size:.8rem;color:var(--soft);font-weight:700;text-align:center;border-bottom:2px dashed var(--line);padding-bottom:8px}
+.receipt ol{list-style:none;margin:0;padding:0}
+.receipt li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);animation:slide .35s ease both}
+.receipt li:last-child{border-bottom:0}
+.n{width:22px;color:var(--soft);font-weight:700;font-size:.85rem}
+.g{flex:1;font:400 1.15rem "Dela Gothic One";font-variant-numeric:tabular-nums}
+.say{font-weight:800;font-size:.9rem;color:var(--soft)}
+.hanko{flex:none;width:42px;height:42px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;font:800 1.3rem/1 "M PLUS Rounded 1c",sans-serif;transform:rotate(-12deg);animation:stamp .4s cubic-bezier(.3,1.7,.5,1) both}
+.hanko.up,.hanko.down{color:var(--indigo)}.hanko.near{color:#e39a00}.hanko.hit{color:var(--red)}
+.empty{color:var(--soft);font-size:.88rem;text-align:center;margin:6px 0}
+@keyframes slide{from{opacity:0;transform:translateY(-6px)}}
+@keyframes stamp{0%{transform:rotate(-12deg) scale(2.2);opacity:0}100%{transform:rotate(-12deg) scale(1);opacity:1}}
+/* result */
+.result{display:none;margin-top:24px;text-align:center}
+.result.show{display:block}
+.big{position:relative;display:inline-grid;place-items:center;width:150px;height:150px;border-radius:50%;border:6px solid var(--red);color:var(--red);transform:rotate(-10deg);animation:stamp .55s cubic-bezier(.3,1.7,.5,1) both;background:rgba(255,255,255,.35)}
+.big.miss{border-color:var(--indigo);color:var(--indigo)}
+.big strong{font:400 2.4rem/1 "Dela Gothic One"}
+.big small{display:block;font-weight:800;font-size:.85rem;margin-top:4px}
+.verdict{font-weight:800;font-size:1.1rem;margin:16px 0 4px}
+.note{background:var(--paper);border-radius:16px;padding:14px 16px;margin:12px 0 0;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.share{width:100%;padding:16px;margin-top:18px;background:var(--indigo);box-shadow:0 5px 0 var(--indigo2);transition:transform .08s,box-shadow .08s}
+.share:active{transform:translateY(4px);box-shadow:0 1px 0 var(--indigo2)}
+.sns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.sns a,.sns button{display:block;text-align:center;text-decoration:none;font:800 .9rem "M PLUS Rounded 1c",sans-serif;color:var(--indigo);background:#fff;border:2px solid var(--indigo);border-radius:12px;padding:10px 4px;box-shadow:0 3px 0 var(--indigo)}
+.copied{white-space:pre-line;font-weight:700;color:var(--indigo);min-height:1.3em;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stats div{background:var(--paper);border-radius:16px;padding:10px 4px;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.stats b{display:block;font:400 1.5rem "Dela Gothic One";color:var(--red)}
+.stats span{font-size:.78rem;color:var(--soft);font-weight:700}
+.next{margin-top:26px;text-align:left}
+.next h3{font:400 1.2rem "Dela Gothic One";margin:0 0 4px}
+.next p{margin:0 0 12px;color:#4a4f70;font-size:.92rem}
+.next a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:#fff;border:3px solid var(--indigo);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 5px 0 var(--indigo);transition:transform .08s,box-shadow .08s}
+.next a:active{transform:translateY(4px);box-shadow:0 1px 0 var(--indigo)}
+.next a i{font-style:normal;font-size:1.6rem}
+.next a b{display:block;font-weight:800}
+.next a small{color:var(--soft)}
+.how{margin-top:22px;background:rgba(255,255,255,.55);border-radius:16px;padding:12px 16px;font-size:.9rem}
+.how summary{cursor:pointer;font-weight:800}
+.how p{margin:8px 0 0}
+footer{margin-top:22px;font-size:.75rem;color:#5d5530;line-height:1.55;text-align:center}
+footer a{color:inherit}
+/* petals */
+.petal{position:fixed;top:-20px;width:12px;height:10px;border-radius:10px 0 10px 0;background:#ff9fb0;pointer-events:none;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.petal{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="noren" aria-label="Japan Price Guess">
+    <svg viewBox="0 0 480 118" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y="0" width="480" height="12" fill="#6b4a2b"/>
+      <path d="M0 12H128V104Q64 118 0 104Z" fill="#22336b"/>
+      <path d="M131 12H349V108Q240 122 131 108Z" fill="#26397a"/>
+      <path d="M352 12H480V104Q416 118 352 104Z" fill="#22336b"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"><path d="M14 96q18-10 36 0t36 0"/><path d="M180 100q20-10 40 0t40 0 40 0"/><path d="M372 96q18-10 36 0t36 0"/></g>
+    </svg>
+    <h1>値段当て</h1>
+    <p>Japan Price Guess · <span id="dayLabel"></span></p>
+  </header>
+
+  <div class="stage">
+    <div class="string"></div>
+    <section class="tag" id="tag" aria-live="polite">
+      <span class="emo" id="emoji"></span>
+      <p class="item" id="item"></p>
+      <p class="detail" id="detail"></p>
+      <span class="price" id="price">¥ ???</span>
+    </section>
+  </div>
+
+  <div class="coins" id="coins" aria-label="Tries left"></div>
+
+  <div class="range" id="range">
+    <p id="rangeText">How much in Tokyo? Make your first guess.</p>
+    <div class="track"><div class="fill" id="fill"></div><div id="pins"></div></div>
+  </div>
+
+  <form id="form" autocomplete="off">
+    <label class="yen" for="guess"><span>¥</span>
+      <input id="guess" type="text" inputmode="numeric" placeholder="Your guess" aria-label="Your guess in yen">
+    </label>
+    <button class="go" id="go" type="submit">Guess!</button>
+  </form>
+
+  <section class="receipt">
+    <h2>Your receipt</h2>
+    <ol id="rows"></ol>
+    <p class="empty" id="empty">No guesses yet. Trust your gut!</p>
+  </section>
+
+  <section class="result" id="result">
+    <div class="big" id="big"><div><strong id="bigWord"></strong><small id="bigSub"></small></div></div>
+    <p class="verdict" id="verdict"></p>
+    <p class="note" id="note"></p>
+    <button class="share" id="share" type="button">Share my result</button>
+    <div class="sns"><a id="toX" target="_blank" rel="noopener">Post on X</a><a id="toWa" target="_blank" rel="noopener">WhatsApp</a><button id="copy" type="button">Copy</button></div>
+    <p class="copied" id="copied"></p>
+    <div class="stats">
+      <div><b id="sPlayed">0</b><span>Played</span></div>
+      <div><b id="sWin">0%</b><span>Win rate</span></div>
+      <div><b id="sStreak">0</b><span>Day streak</span></div>
+    </div>
+    <p style="margin:16px 0 0;font-weight:800">A new item drops tomorrow. Come back!</p>
+    <div class="next">
+      <h3>Dreaming of Tokyo life?</h3>
+      <p>Daily prices are the fun part. Moving in costs much more than the first month's rent.</p>
+      <a href="https://mutsumilabjp-eng.github.io/japan-cost-of-living-lab/tokyo-move-in-cost-quick-calculator/" data-cta="calculator"><i>🧮</i><span><b>Free move-in cost calculator</b><small>See what you pay before you get the keys</small></span></a>
+      <a href="https://mutsumilabjp-eng.github.io/japan-cost-of-living-lab/tokyo-first-90-days-rent-desk/" data-cta="rentdesk"><i>🗝️</i><span><b>Tokyo First 90 Days Rent Desk</b><small>Workbook for your salary, savings and apartment quotes</small></span></a>
+    </div>
+  </section>
+
+  <details class="how">
+    <summary>How to play</summary>
+    <p>Guess the average price in Tokyo, in yen. You have 6 coins, one per guess. Each guess gets a stamp: 高 means go higher, 安 means go lower. A yellow 近 means within 50%. Land within 25% and you get the red 正 stamp. Within 5% earns the ぴったり (bullseye) badge. One new item every day.</p>
+  </details>
+
+  <footer>
+    Prices: <span id="source"></span><br>Averages for the Tokyo 23 wards. Real prices vary by shop and area.<br>Made by <a href="https://mutsumilabjp-eng.github.io/japan-cost-of-living-lab/">Japan Cost of Living Lab</a>.
+  </footer>
+</div>
+
+<script src="questions.js"></script>
+<script>
+{
+  const START = Date.UTC(2026, 11, 10);
+  const MAX = 6, HIT = 0.25, NEAR = 0.50, BULL = 0.05;
+  const Q = window.QUESTIONS;
+  const $ = id => document.getElementById(id);
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const yen = n => '¥' + n.toLocaleString('en-US');
+
+  const jstDay = () => Math.floor((Date.now() + 9 * 3600e3 - START) / 864e5);
+  const params = new URLSearchParams(location.search);
+  const hm = /^#day-(\d+)$/.exec(location.hash);
+  let dayIdx = hm ? parseInt(hm[1], 10) - 1 : params.has('day') ? parseInt(params.get('day'), 10) - 1 : jstDay();
+  if (!(dayIdx >= 0)) dayIdx = 0;
+  window.addEventListener('hashchange', () => location.reload());
+  const q = Q[dayIdx % Q.length], dayNo = dayIdx + 1, KEY = 'jpg-day-' + dayNo;
+
+  $('dayLabel').textContent = 'Day ' + dayNo;
+  $('emoji').textContent = q.emoji;
+  $('item').textContent = q.item;
+  $('detail').textContent = q.detail;
+  $('source').textContent = window.PRICE_SOURCE.label;
+
+  const state = load(KEY, { guesses: [], done: false, won: false });
+
+  function judge(g) {
+    const d = (g - q.price) / q.price, a = Math.abs(d);
+    if (a <= HIT) return { cls: 'hit', kanji: '正', say: a <= BULL ? 'Spot on!' : 'Close enough!', mark: a <= BULL ? '🎯' : '🟩' };
+    const up = d < 0;
+    const base = up ? { kanji: '高', say: 'Go higher', arrow: '⬆️', dir: 'up' } : { kanji: '安', say: 'Go lower', arrow: '⬇️', dir: 'down' };
+    if (a <= NEAR) return { cls: 'near', kanji: '近', say: base.say + ', so close!', mark: base.arrow + '🟨', dir: base.dir };
+    return { cls: base.dir, kanji: base.kanji, say: base.say, mark: base.arrow, dir: base.dir };
+  }
+
+  function bounds() {
+    let lo = 0, hi = Infinity;
+    state.guesses.forEach(g => { const j = judge(g); if (j.dir === 'up') lo = Math.max(lo, g); if (j.dir === 'down') hi = Math.min(hi, g); });
+    return { lo, hi };
+  }
+
+  function renderRange() {
+    const n = state.guesses.length;
+    if (!n) { $('fill').style.cssText = 'left:0;width:100%;opacity:.35'; $('pins').innerHTML = ''; return; }
+    const all = state.guesses.concat(q.price);
+    const top = Math.max(...all) * 1.25;
+    const pct = v => Math.min(100, v / top * 100);
+    const { lo, hi } = bounds();
+    const hiV = hi === Infinity ? top : hi;
+    $('fill').style.cssText = `left:${pct(lo)}%;width:${Math.max(2, pct(hiV) - pct(lo))}%`;
+    $('pins').innerHTML = state.guesses.map(g => `<span class="pin ${judge(g).cls === 'hit' ? 'hit' : judge(g).cls === 'near' ? 'near' : ''}" style="left:${pct(g)}%"></span>`).join('') + (state.done && !state.won ? `<span class="pin hit" style="left:${pct(q.price)}%"></span>` : '');
+    const t = $('rangeText');
+    if (state.won) t.innerHTML = 'Got it! The answer was <b></b>';
+    else if (state.done) t.innerHTML = 'Out of coins. The answer was <b></b>';
+    else if (lo && hi !== Infinity) t.innerHTML = 'Somewhere between <b></b> and <b></b>';
+    else if (lo) t.innerHTML = 'More than <b></b>';
+    else t.innerHTML = 'Less than <b></b>';
+    const bs = t.querySelectorAll('b');
+    if (state.done) bs[0].textContent = yen(q.price);
+    else if (lo && hi !== Infinity) { bs[0].textContent = yen(lo); bs[1].textContent = yen(hi); }
+    else bs[0].textContent = yen(lo || hi);
+  }
+
+  function render(last) {
+    $('rows').innerHTML = state.guesses.map((g, i) => {
+      const j = judge(g);
+      return `<li><span class="n">${i + 1}</span><span class="g">${yen(g)}</span><span class="say">${j.say}</span><span class="hanko ${j.cls}">${j.kanji}</span></li>`;
+    }).join('');
+    $('empty').style.display = state.guesses.length ? 'none' : '';
+    $('coins').innerHTML = Array.from({ length: MAX }, (_, i) => `<span class="coin${i < state.guesses.length ? ' used' : ''}">¥</span>`).join('');
+    $('guess').disabled = $('go').disabled = state.done;
+    renderRange();
+    if (state.done) {
+      $('price').textContent = yen(q.price);
+      if (last) $('price').classList.add('reveal');
+      showResult(last);
+      setLinks();
+    }
+  }
+
+  function stats() { return load('jpg-stats', { played: 0, wins: 0, streak: 0, lastWinDay: 0 }); }
+  function saveStats(won) {
+    const s = stats();
+    s.played++;
+    if (won) { s.wins++; s.streak = s.lastWinDay === dayNo - 1 ? s.streak + 1 : 1; s.lastWinDay = dayNo; } else s.streak = 0;
+    save('jpg-stats', s);
+  }
+
+  function showResult(fresh) {
+    $('result').classList.add('show');
+    const n = state.guesses.length;
+    $('big').classList.toggle('miss', !state.won);
+    $('bigWord').textContent = state.won ? '正解' : '残念';
+    const last = state.guesses[n - 1];
+    const bull = state.won && Math.abs(last - q.price) / q.price <= BULL;
+    $('bigSub').textContent = state.won ? (bull ? 'ぴったり! ' : '') + n + ' / ' + MAX : 'Next time!';
+    const cheers = ['Whoa, first try!', 'Sharp eye!', 'Nicely done!', 'You got it!', 'Phew, made it!', 'Last coin magic!'];
+    $('verdict').textContent = state.won ? cheers[n - 1] + ' It costs ' + yen(q.price) + ' in Tokyo.' : 'Not this time! It costs ' + yen(q.price) + ' in Tokyo.';
+    $('note').textContent = '💡 ' + q.note;
+    const s = stats();
+    $('sPlayed').textContent = s.played;
+    $('sWin').textContent = s.played ? Math.round(s.wins / s.played * 100) + '%' : '0%';
+    $('sStreak').textContent = s.streak;
+    if (fresh) {
+      if (state.won) petals();
+      setTimeout(() => $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
+    }
+  }
+
+  function petals() {
+    for (let i = 0; i < 36; i++) {
+      const p = document.createElement('span');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+      p.style.animationDuration = 2.4 + Math.random() * 2 + 's';
+      p.style.animationDelay = Math.random() * .6 + 's';
+      if (i % 3 === 0) p.style.background = '#ffd0d8';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 5500);
+    }
+  }
+
+  function wiggle(cls) {
+    const t = $('tag');
+    t.classList.remove('bump', 'shake'); void t.offsetWidth; t.classList.add(cls);
+  }
+
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    if (state.done) return;
+    const v = parseInt($('guess').value.replace(/[^0-9]/g, ''), 10);
+    if (!(v > 0)) { wiggle('shake'); $('guess').focus(); return; }
+    state.guesses.push(v);
+    $('guess').value = '';
+    const j = judge(v);
+    if (j.cls === 'hit') { state.done = true; state.won = true; saveStats(true); }
+    else if (state.guesses.length >= MAX) { state.done = true; saveStats(false); }
+    save(KEY, state);
+    wiggle(j.cls === 'hit' ? 'bump' : 'shake');
+    render(true);
+  });
+
+  const SITE = 'https://mutsumilabjp-eng.github.io/japan-cost-of-living-lab/price-guess/';
+  function shareText() {
+    const marks = state.guesses.map(g => judge(g).mark).join(' ');
+    const score = state.won ? state.guesses.length + '/' + MAX : 'X/' + MAX;
+    return '値段当て Japan Price Guess · Day ' + dayNo + ' ' + q.emoji + '\n' + marks + '  ' + score;
+  }
+  function copy() {
+    const t = shareText() + '\n' + SITE;
+    const ok = () => { $('copied').textContent = 'Copied! Paste it anywhere to challenge a friend.'; };
+    const fail = () => { $('copied').textContent = t; };
+    try { navigator.clipboard.writeText(t).then(ok, fail); } catch (e) { fail(); }
+  }
+  function setLinks() {
+    const t = shareText();
+    $('toX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(t) + '&url=' + encodeURIComponent(SITE);
+    $('toWa').href = 'https://wa.me/?text=' + encodeURIComponent(t + '\n' + SITE);
+  }
+  $('share').addEventListener('click', () => {
+    if (navigator.share) { navigator.share({ text: shareText(), url: SITE }).catch(() => {}); return; }
+    copy();
+  });
+  $('copy').addEventListener('click', copy);
+  $('result').addEventListener('pointerenter', setLinks);
+  $('toX').addEventListener('click', setLinks);
+  $('toWa').addEventListener('click', setLinks);
+
+  render(false);
+}
+</script>
+</body>
+</html>
