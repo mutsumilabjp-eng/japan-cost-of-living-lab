@@ -233,7 +233,7 @@ footer a{color:inherit}
     <p class="verdict" data-in="rise" id="verdict"></p>
     <p class="note" data-in="rise" id="note"></p>
     <button class="share" data-in="rise" id="share" type="button">Share my result</button>
-    <div class="sns" data-in="rise"><a id="toX" target="_blank" rel="noopener">Post on X</a><a id="toWa" target="_blank" rel="noopener">WhatsApp</a><button id="copy" type="button">Copy</button></div>
+    <div class="sns" data-in="rise"><a id="toFb" target="_blank" rel="noopener">Facebook</a><a id="toWa" target="_blank" rel="noopener">WhatsApp</a><a id="toRd" target="_blank" rel="noopener">Reddit</a><a id="toX" target="_blank" rel="noopener">X</a><a id="toTh" target="_blank" rel="noopener">Threads</a><button id="copy" type="button">Copy</button></div>
     <p class="copied" id="copied"></p>
     <div class="stats" data-in="rise">
       <div><b id="sPlayed">0</b><span>Played</span></div>
@@ -504,6 +504,10 @@ footer a{color:inherit}
   }
   function setLinks() {
     const t = shareText();
+    const u = encodeURIComponent(SITE);
+    $('toFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u; // Facebookは文章を渡せないのでURLだけ
+    $('toRd').href = 'https://www.reddit.com/submit?url=' + u + '&title=' + encodeURIComponent(t.replace('\n', ' '));
+    $('toTh').href = 'https://www.threads.com/intent/post?text=' + encodeURIComponent(t) + '&url=' + u;
     $('toX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(t) + '&url=' + encodeURIComponent(SITE);
     $('toWa').href = 'https://wa.me/?text=' + encodeURIComponent(t + '\n' + SITE);
   }
@@ -514,8 +518,7 @@ footer a{color:inherit}
   });
   $('copy').addEventListener('click', () => { track('share', { x: 'copy' }); copy(); });
   $('result').addEventListener('pointerenter', setLinks);
-  $('toX').addEventListener('click', () => { setLinks(); track('share', { x: 'x' }); });
-  $('toWa').addEventListener('click', () => { setLinks(); track('share', { x: 'wa' }); });
+  [['toFb', 'fb'], ['toWa', 'wa'], ['toRd', 'reddit'], ['toX', 'x'], ['toTh', 'threads']].forEach(([id, x]) => $(id).addEventListener('click', () => { setLinks(); track('share', { x }); }));
   document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', () => track('cta', { x: a.dataset.cta })));
 
   // 下半分：画面に入った順に登場させる（動きを減らす設定では最初から表示）
