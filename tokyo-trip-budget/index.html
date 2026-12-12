@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokyo Trip Budget Calculator: real 2026 prices, free</title>
+<meta name="description" content="How much does a Tokyo trip cost? Pick your nights, hotel, food and fun, and get a receipt built on official Tokyo food and transport prices. Free, no sign-up.">
+<link rel="canonical" href="https://jcostlab.pages.dev/tokyo-trip-budget/">
+<link rel="icon" type="image/png" href="https://jcostlab.pages.dev/assets/avatar.png">
+<meta name="theme-color" content="#22336b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What does a Tokyo trip really cost?">
+<meta property="og:description" content="Pick your nights, hotel, food and fun. Get a receipt built on official Tokyo prices for food and transport.">
+<meta property="og:url" content="https://jcostlab.pages.dev/tokyo-trip-budget/">
+<meta property="og:image" content="https://jcostlab.pages.dev/tokyo-trip-budget/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paper receipt for a Tokyo trip">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* 値段当て（price-guess）と同じ駄菓子屋の見た目。選ぶと右（スマホは下）のレシートがその場で変わる */
+:root{--sun:#ffd23f;--indigo:#22336b;--indigo2:#1a2754;--red:#e8412c;--red2:#c22f1d;--paper:#fffdf6;--ink:#1d2340;--soft:#5b6185;--line:#ead9a6;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--sun);color:var(--ink);font:500 16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:-44px;z-index:-2;pointer-events:none;background:radial-gradient(rgba(255,255,255,.35) 1.6px,transparent 1.7px) 0 0/22px 22px;animation:drift 5s linear infinite}
+@keyframes drift{to{transform:translate(22px,44px)}}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 120px}
+.back{display:inline-block;margin:10px 0 4px;font-size:.8rem;font-weight:700;color:var(--indigo);text-decoration:none;background:var(--paper);border:2px solid var(--indigo);border-radius:999px;padding:.25em .8em}
+.noren{position:relative;height:118px;margin:0 -16px}
+.noren svg{position:absolute;inset:0;width:100%;height:100%}
+.noren b{position:absolute;left:0;right:0;top:24px;text-align:center;font:400 2rem/1 "Dela Gothic One",sans-serif;color:#fff;letter-spacing:.06em;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.noren span{position:absolute;left:0;right:0;top:66px;text-align:center;color:#cfd6ff;font-weight:700;font-size:.9rem}
+h1{font:400 clamp(1.9rem,6vw,3.1rem)/1.12 "Dela Gothic One",sans-serif;color:var(--indigo);margin:26px 0 8px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--red)}
+.lead{margin:0 0 22px;font-weight:700;max-width:38em}
+.cols{display:grid;gap:24px}
+@media(min-width:900px){.cols{grid-template-columns:1fr 390px;align-items:start;gap:34px}.side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:0 6px 16px}.bar{display:none!important}}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend{font:400 1.3rem/1.2 "Dela Gothic One",sans-serif;padding:0;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+legend i{font-style:normal;width:40px;height:40px;flex:none;border:3px solid var(--red);color:var(--red);border-radius:50%;display:grid;place-items:center;font:800 1.25rem/1 "M PLUS Rounded 1c";transform:rotate(-12deg);background:rgba(255,253,246,.7)}
+.hint{margin:-2px 0 10px;font-size:.88rem;font-weight:700;color:#5d5530}
+.basics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:var(--paper);border-radius:16px;padding:12px 14px;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.box>span,.box>label{display:block;font-weight:800;font-size:.85rem;color:var(--soft);margin-bottom:6px}
+.step{display:flex;align-items:center;justify-content:space-between}
+.step button{width:44px;height:44px;border:0;border-radius:50%;background:var(--indigo);color:#fff;font:400 1.4rem/1 "Dela Gothic One";box-shadow:0 4px 0 var(--indigo2);cursor:pointer;touch-action:manipulation}
+.step button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--indigo2)}
+.step button:disabled{background:#c9c3ad;box-shadow:0 4px 0 #aaa38a}
+.step output{font:400 1.8rem/1 "Dela Gothic One";color:var(--red)}
+select,.own{width:100%;min-height:46px;font:800 1rem "M PLUS Rounded 1c";border:3px solid var(--indigo);border-radius:12px;background:#fff;color:var(--ink);padding:6px 10px}
+.own{font-size:1.2rem;padding-left:34px}
+.yen{position:relative;display:block}.yen::before{content:"¥";position:absolute;left:14px;top:50%;transform:translateY(-50%);font:400 1.1rem "Dela Gothic One";color:var(--indigo)}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+@media(max-width:400px){.opts.two{grid-template-columns:1fr}}
+.opt{position:relative;display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--indigo);border-radius:16px;padding:11px 14px;box-shadow:0 5px 0 var(--indigo);cursor:pointer;transition:transform .1s,box-shadow .1s,background .2s}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt>i{font-style:normal;font-size:1.8rem;line-height:1;flex:none}
+.opt>span{flex:1}
+.opt b{display:block;font-weight:800;line-height:1.3}
+.opt small{display:block;color:var(--soft);font-size:.8rem;line-height:1.4}
+.opt em{font:400 1.02rem/1.15 "Dela Gothic One";color:var(--red);text-align:right;flex:none}
+.opt em small{display:block;margin-top:3px;font:700 .7rem "M PLUS Rounded 1c"}
+.opt:has(:checked){background:#fff3c4;transform:translateY(4px);box-shadow:0 1px 0 var(--indigo)}
+.opt:has(:checked)::after{content:"済";position:absolute;left:-9px;top:-12px;width:32px;height:32px;border-radius:50%;border:3px solid var(--red);color:var(--red);background:var(--paper);display:grid;place-items:center;font:800 .95rem/1 "M PLUS Rounded 1c";animation:stamp .35s cubic-bezier(.3,1.7,.5,1) both}
+.opt:has(:focus-visible),button:focus-visible,select:focus-visible,.own:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes stamp{0%{transform:rotate(-12deg) scale(2.2);opacity:0}100%{transform:rotate(-12deg) scale(1);opacity:1}}
+.mt{margin-top:12px}
+@media(max-width:480px){.basics .box:has(select){grid-column:1/-1}.basics .box{padding:12px}}
+/* レシート */
+.slot{position:relative;z-index:2;height:12px;border-radius:99px;background:var(--indigo2);box-shadow:inset 0 3px 0 rgba(0,0,0,.35);margin:0 -5px -6px}
+.receipt{background:var(--paper);padding:22px 18px 20px;position:relative;filter:drop-shadow(0 5px 0 rgba(0,0,0,.08));margin-bottom:22px;animation:print 1s steps(12) .2s backwards}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:linear-gradient(-45deg,transparent 7px,var(--paper) 0) 0 0/14px 14px repeat-x,linear-gradient(45deg,transparent 7px,var(--paper) 0) 0 0/14px 14px repeat-x;transform:scaleY(-1)}
+@keyframes print{from{clip-path:inset(0 -10px 100% -10px)}to{clip-path:inset(0 -10px -24px -10px)}}
+.receipt h2{margin:0;font:400 1.15rem "Dela Gothic One";text-align:center}
+.receipt .sub{margin:2px 0 10px;text-align:center;font-size:.82rem;font-weight:700;color:var(--soft);border-bottom:2px dashed var(--line);padding-bottom:10px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-weight:800;font-size:.95rem}
+.rows small{display:block;font-weight:500;color:var(--soft);font-size:.78rem;line-height:1.4}
+.rows span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows li.hit{animation:hit .5s ease}
+@keyframes hit{30%{background:#fff0b3;transform:scale(1.02)}}
+.sum{text-align:center;padding-top:14px}
+.sum p{margin:0;font-weight:800;color:var(--soft);font-size:.88rem}
+.sum strong{display:block;font:400 2.5rem/1.1 "Dela Gothic One";color:var(--red);font-variant-numeric:tabular-nums}
+.sum .fx{font:400 1.2rem "Dela Gothic One";color:var(--indigo)}
+.trio{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.trio div{background:#fff6d6;border-radius:12px;padding:8px 4px}
+.trio b{display:block;font:400 1.05rem "Dela Gothic One";color:var(--indigo)}
+.trio span{font-size:.75rem;font-weight:700;color:var(--soft)}
+.not{margin:12px 0 0;font-size:.78rem;color:var(--soft);text-align:center}
+.tip{display:flex;gap:12px;align-items:center;background:var(--paper);border-radius:16px;padding:12px 14px;box-shadow:0 5px 0 rgba(0,0,0,.08);margin-bottom:14px;font-size:.92rem}
+.tip i{font-style:normal;flex:none;width:44px;height:44px;border:3px solid var(--indigo);color:var(--indigo);border-radius:50%;display:grid;place-items:center;font:800 1.35rem/1 "M PLUS Rounded 1c";transform:rotate(-12deg)}
+.tip b{color:var(--red)}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;background:var(--red);color:#fff;font:400 1.1rem "Dela Gothic One";box-shadow:0 5px 0 var(--red2);cursor:pointer;text-align:center;text-decoration:none}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--red2)}
+.said{min-height:1.4em;margin:8px 0 0;text-align:center;font-weight:700;color:var(--indigo);font-size:.9rem}
+.links{display:grid;gap:10px;margin:34px 0 0}
+@media(min-width:700px){.links{grid-template-columns:1fr 1fr}}
+.links .opt{text-decoration:none;color:var(--ink)}
+.links .opt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--indigo)}
+h2.h{font:400 1.4rem "Dela Gothic One";margin:44px 0 10px;color:var(--indigo)}
+.src{background:var(--paper);border-radius:18px;padding:18px;box-shadow:0 5px 0 rgba(0,0,0,.08);font-size:.88rem}
+.src ul{margin:0;padding-left:1.2em}.src li{margin:0 0 8px}.src a{color:var(--indigo);overflow-wrap:anywhere}
+.partners:empty{display:none}
+footer{margin-top:26px;font-size:.78rem;color:#5d5530;text-align:center}footer a{color:inherit}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-decoration:none;box-shadow:0 -4px 0 rgba(0,0,0,.15);transition:transform .25s}
+.bar.hide{transform:translateY(110%)}
+.bar small{display:block;font-weight:700;font-size:.74rem;color:#cfd6ff}.bar b{font:400 clamp(.95rem,4.5vw,1.3rem)/1.2 "Dela Gothic One";white-space:nowrap}
+.bar span:last-child{background:var(--sun);color:var(--indigo);border-radius:12px;padding:9px 13px;font:400 .9rem "Dela Gothic One";white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="https://jcostlab.pages.dev/">← Japan Cost of Living Lab</a>
+  <div class="noren" aria-hidden="true">
+    <svg viewBox="0 0 480 118" preserveAspectRatio="none">
+      <path d="M0 12H480V96H0Z" fill="#141f48"/><path id="n0" fill="#22336b"/><path id="n2" fill="#22336b"/><path id="n1" fill="#26397a"/><rect width="480" height="12" fill="#6b4a2b"/>
+    </svg>
+    <b lang="ja">旅のお会計</b><span>Tokyo Trip Budget</span>
+  </div>
+
+  <h1>You think Tokyo is expensive. <em>Check the receipt.</em></h1>
+  <p class="lead">Pick your trip below. The receipt adds it up with official Tokyo prices for food and transport. Set the hotel price yourself. Free, no sign-up.</p>
+
+  <div class="cols">
+    <form id="f" onsubmit="return false">
+      <fieldset>
+        <legend><i lang="ja">旅</i>Your trip</legend>
+        <div class="basics">
+          <div class="box"><span id="lN">Nights</span><div class="step" role="group" aria-labelledby="lN"><button type="button" data-step="nights" data-by="-1" aria-label="Fewer nights">−</button><output id="nights"></output><button type="button" data-step="nights" data-by="1" aria-label="More nights">+</button></div></div>
+          <div class="box"><span id="lP">Adults</span><div class="step" role="group" aria-labelledby="lP"><button type="button" data-step="people" data-by="-1" aria-label="Fewer adults">−</button><output id="people"></output><button type="button" data-step="people" data-by="1" aria-label="More adults">+</button></div></div>
+          <div class="box"><label for="cur">Show prices in</label><select id="cur"><option value="USD">US dollars</option><option value="GBP">British pounds</option><option value="EUR">Euros</option><option value="AUD">Australian dollars</option><option value="CAD">Canadian dollars</option></select></div>
+          <div class="box"><label for="when">You stay</label><select id="when"><option value="old">Before Apr 2027</option><option value="new">From Apr 2027</option></select></div>
+        </div>
+      </fieldset>
+      <fieldset><legend><i lang="ja">宿</i>Sleep</legend><p class="hint">Two adults share one room. Found a hotel? Type its price.</p><div class="opts" id="o-bed"></div>
+        <div class="box mt"><label for="own" id="ownL">Price per room, per night</label><span class="yen"><input class="own" id="own" inputmode="numeric" autocomplete="off" maxlength="8"></span></div></fieldset>
+      <fieldset><legend><i lang="ja">食</i>Eat</legend><p class="hint">Three meals a day, per person. Average Tokyo prices.</p><div class="opts" id="o-eat"></div></fieldset>
+      <fieldset><legend><i lang="ja">空</i>Airport, both ways</legend><div class="opts" id="o-air"></div></fieldset>
+      <fieldset><legend><i lang="ja">駅</i>Get around</legend><div class="opts" id="o-move"></div></fieldset>
+      <fieldset><legend><i lang="ja">遊</i>Fun</legend><p class="hint">Once per person. Pick as many as you like.</p><div class="opts two" id="o-fun"></div></fieldset>
+      <fieldset><legend><i lang="ja">買</i>Shopping and extras</legend><div class="box"><label for="extra">Per person, per day. Our starting guess, change it.</label><span class="yen"><input class="own" id="extra" inputmode="numeric" autocomplete="off" maxlength="7"></span></div></fieldset>
+    </form>
+
+    <div class="side" id="side">
+      <div class="slot" aria-hidden="true"></div>
+      <section class="receipt" aria-label="Your receipt">
+        <h2>Your Tokyo receipt</h2>
+        <p class="sub" id="sub"></p>
+        <ul class="rows" id="rows"></ul>
+        <div class="sum" aria-live="polite">
+          <p id="totL"></p><strong id="tot"></strong><span class="fx" id="totFx"></span>
+          <div class="trio"><div><b id="pp"></b><span>per person</span></div><div><b id="pd"></b><span>per person, per day</span></div></div>
+        </div>
+        <p class="not">Not included: flights, travel insurance and phone data.</p>
+      </section>
+      <div class="tip" id="tip"><i lang="ja" aria-hidden="true">得</i><span id="tipT"></span></div>
+      <button class="btn" id="share" type="button">Share my receipt</button>
+      <p class="said" id="said" role="status"></p>
+    </div>
+  </div>
+
+  <div class="partners" id="partners"></div>
+
+  <div class="links">
+    <a class="opt" href="https://jcostlab.pages.dev/price-guess/" data-cta="trip_to_game"><i>🍜</i><span><b>Play today’s price game</b><small>Can you guess what it costs in Tokyo?</small></span></a>
+    <a class="opt" href="https://jcostlab.pages.dev/tokyo-move-in-cost-quick-calculator/" data-cta="trip_to_movein"><i>🗝️</i><span><b>Thinking of staying for good?</b><small>See the cash you need to move to Tokyo</small></span></a>
+  </div>
+
+  <h2 class="h">Where the prices come from</h2>
+  <div class="src"><ul>
+    <li><b>Food, taxi, karaoke, bath complex:</b> Statistics Bureau of Japan, Retail Price Survey, Tokyo 23 wards, November 2026, via <a href="https://www.e-stat.go.jp/">e-Stat</a>. Processed by Japan Cost of Living Lab. These are city averages, so famous shops cost more.</li>
+    <li><b>Average hotel room (¥33,168):</b> Tokyo average daily rate, May 2026, <a href="https://en.sedaily.com/international/2026/07/02/japan-hotel-rates-climb-as-tokyo-hits-320000-won-a-night">reported by Seoul Economic Daily</a>. Rates jump in cherry blossom season and on weekends.</li>
+    <li><b>Hostel bed, business hotel, shopping:</b> our own planning guesses, not statistics. Replace them with the prices you find.</li>
+    <li><b>Subway passes:</b> <a href="https://www.metro.tokyo.lg.jp/information/press/2026/01/2026013016">Tokyo Metropolitan Government</a>, prices since March 14, 2026. They do not cover JR trains.</li>
+    <li><b>Airport:</b> <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/us/">Skyliner</a> (¥1,267 IC fare + ¥1,300), <a href="https://www.gotokyo.org/en/plan/airport-access/narita-airport/index.html">Airport Bus TYO-NRT</a> (daytime), <a href="https://www.tokyo-monorail.co.jp/guidance/pdf/fare_haneda2.pdf">Tokyo Monorail</a> to Hamamatsucho. Keisei has applied to raise the Skyliner charge by ¥200 from March 13, 2027.</li>
+    <li><b>Fun:</b> <a href="https://www.gotokyo.org/en/spot/1749/index.html">Shibuya Sky</a> (online, before 3 pm), <a href="https://www.tokyo-skytree.jp/en/ticket/individual/">Tokyo Skytree</a>, <a href="https://www.teamlab.art/e/planets/">teamLab Planets</a>, <a href="https://www.tnm.jp/?lang=en">Tokyo National Museum</a>. Skytree and teamLab show their lowest adult price, which changes by date.</li>
+    <li><b>Tokyo hotel tax:</b> <a href="https://www.tax.metro.tokyo.lg.jp/kazei/leisure/shuk">Tokyo Bureau of Taxation</a>. Now ¥100 or ¥200 a night per person, only from ¥10,000. From April 1, 2027 it becomes 3%, only from ¥13,000. Our tax line is an estimate.</li>
+    <li><b>Exchange rates:</b> December 11, 2026, via <a href="https://frankfurter.dev/">Frankfurter</a>.</li>
+  </ul><p style="margin:12px 0 0">Checked December 12, 2026. Adult prices only. Prices change, so confirm before you book.</p></div>
+  <footer><a href="https://jcostlab.pages.dev/about/">About &amp; method</a> · <a href="https://jcostlab.pages.dev/privacy/">Privacy</a></footer>
+</div>
+<a class="bar" id="bar" href="#side"><span><small id="barL"></small><b id="barT"></b></span><span>Receipt ↓</span></a>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SITE = 'https://jcostlab.pages.dev/tokyo-trip-budget/';
+  // 1通貨あたりの円（2026-12-11、Frankfurter）
+  const FX = { USD: [161.2, '$'], GBP: [161.2 / 0.77177, '£'], EUR: [161.2 / 0.92421, '€'], AUD: [161.2 / 1.5306, 'A$'], CAD: [161.2 / 1.4348, 'C$'] };
+  // 値段はすべて円。p＝1人（宿は部屋か1ベッド）
+  const O = {
+    bed: [
+      { k: 'hostel', e: '🛏️', t: 'Hostel bed', s: 'Our guess, per person', p: 5000, unit: 'bed' },
+      { k: 'biz', e: '🏨', t: 'Business hotel room', s: 'Our guess, small and simple', p: 15000, unit: 'room' },
+      { k: 'avg', e: '🌃', t: 'Average Tokyo room', s: 'All hotels together, May 2026', p: 33168, unit: 'room' }],
+    eat: [
+      { k: 'cheap', e: '🍙', t: 'Penny-wise', s: 'Onigiri + coffee, beef bowl, ramen + gyoza', p: 189 + 314 + 495 + 624 + 389 },
+      { k: 'mid', e: '🍛', t: 'Regular', s: 'Onigiri + coffee, curry rice, tonkatsu set + beer', p: 189 + 314 + 932 + 1540 + 664 },
+      { k: 'treat', e: '🍣', t: 'Treat yourself', s: 'Café breakfast, tempura bowl, sushi set + 3 yakitori + beer, cake', p: 611 + 909 + 1346 + 1915 + 202 * 3 + 664 + 646 }],
+    air: [
+      { k: 'sky', e: '🚄', t: 'Narita by Skyliner', s: 'The fast train to Ueno', p: 2567 },
+      { k: 'bus', e: '🚌', t: 'Narita by bus', s: 'To Tokyo Station, daytime', p: 1500 },
+      { k: 'mono', e: '🚝', t: 'Haneda by monorail', s: 'To Hamamatsucho', p: 520 }],
+    move: [
+      { k: 'pass', e: '🚇', t: 'Subway passes', s: 'Unlimited Metro and Toei subway rides' },
+      { k: 'taxi', e: '🚕', t: 'Passes + one taxi a day', s: '4 km ride, ¥1,800 per car (up to 4 people)' }],
+    fun: [
+      { k: 'shibuya', e: '🌆', t: 'Shibuya Sky', p: 2700 }, { k: 'teamlab', e: '🪷', t: 'teamLab Planets', p: 3800, from: 1 },
+      { k: 'skytree', e: '🗼', t: 'Tokyo Skytree', p: 1800, from: 1 }, { k: 'tnm', e: '🏛️', t: 'National Museum', p: 1000 },
+      { k: 'karaoke', e: '🎤', t: 'Karaoke, 1 hour', p: 1208 }, { k: 'bath', e: '♨️', t: 'Big bath complex', p: 2980 }]
+  };
+  // 提携リンク。登録が済んだら {e,t,s,url} を足す。空のあいだは何も出ない
+  const PARTNERS = [];
+
+  const DEF = { nights: 5, people: 2, cur: 'USD', when: 'old', bed: 'biz', own: 15000, eat: 'mid', air: 'sky', move: 'pass', fun: ['shibuya', 'teamlab'], extra: 2000 };
+  let S = { ...DEF };
+  try { S = { ...DEF, ...JSON.parse(localStorage.getItem('trip-budget') || '{}') }; } catch (e) {}
+  const pick = (g, k) => O[g].find(o => o.k === k);
+  const yen = n => '¥' + Math.round(n).toLocaleString('en-US');
+  const fx = n => { const [r, s] = FX[S.cur]; return s + Math.round(n / r).toLocaleString('en-US'); };
+
+  // 地下鉄の乗り放題券：24・48・72時間券の一番安い組み合わせ
+  function passes(days) {
+    const best = [0];
+    for (let d = 1; d <= days; d++) best[d] = Math.min(...[[1, 1000], [2, 1500], [3, 2000]].map(([n, p]) => (best[Math.max(0, d - n)] + p)));
+    return best[days];
+  }
+  function calc(s) {
+    const days = s.nights + 1, n = s.people, isBed = s.bed === 'hostel';
+    const rooms = isBed ? n : Math.ceil(n / 2);
+    const bed = s.own * rooms * s.nights;
+    const each = s.own * rooms / n; // 1人1泊あたり
+    const tax = s.when === 'new' ? (each >= 13000 ? each * .03 : 0) : isBed ? 0 : each >= 15000 ? 200 : each >= 10000 ? 100 : 0;
+    const r = {
+      bed, tax: Math.floor(tax) * n * s.nights,
+      eat: pick('eat', s.eat).p * n * days,
+      air: pick('air', s.air).p * 2 * n,
+      move: passes(days) * n + (s.move === 'taxi' ? 1800 * Math.ceil(n / 4) * days : 0),
+      fun: s.fun.reduce((a, k) => a + pick('fun', k).p, 0) * n,
+      extra: s.extra * n * days
+    };
+    r.total = Object.values(r).reduce((a, b) => a + b, 0);
+    return Object.assign(r, { days, rooms });
+  }
+  // 一番大きく減らせる入れ替えを1つ出す
+  function tip(now) {
+    const c = [], add = (txt, ch) => c.push([now.total - calc({ ...S, ...ch }).total, txt]);
+    if (S.bed !== 'hostel' && S.own > 15000) add('Switch to a ¥15,000 room', { bed: 'biz', own: 15000 });
+    if (S.bed !== 'hostel' && S.own <= 15000) add('Sleep in hostel beds', { bed: 'hostel', own: 5000 });
+    if (S.eat === 'treat') add('Eat regular instead of treating yourself', { eat: 'mid' });
+    if (S.eat === 'mid') add('Eat penny-wise', { eat: 'cheap' });
+    if (S.move === 'taxi') add('Skip the daily taxi', { move: 'pass' });
+    if (S.air === 'sky') add('Take the airport bus', { air: 'bus' });
+    c.sort((a, b) => b[0] - a[0]);
+    return c[0] && c[0][0] > 0 ? c[0] : null;
+  }
+  const s1 = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+  function draw() {
+    for (const g of ['bed', 'eat', 'air', 'move', 'fun']) {
+      $('o-' + g).innerHTML = O[g].map(o => {
+        const multi = g === 'fun', on = multi ? S.fun.includes(o.k) : S[g] === o.k;
+        return `<label class="opt"><input type="${multi ? 'checkbox' : 'radio'}" name="${g}" value="${o.k}"${on ? ' checked' : ''}><i>${o.e}</i><span><b>${o.t}</b>${o.s ? `<small>${o.s}</small>` : ''}</span><em data-p="${g}:${o.k}"></em></label>`;
+      }).join('');
+    }
+    $('cur').value = S.cur; $('when').value = S.when; $('own').value = S.own.toLocaleString('en-US'); $('extra').value = S.extra.toLocaleString('en-US');
+  }
+  let shown = 0, raf = 0, last = {};
+  function update() {
+    const r = calc(S);
+    $('nights').textContent = S.nights; $('people').textContent = S.people;
+    document.querySelectorAll('[data-step]').forEach(b => { const v = S[b.dataset.step] + +b.dataset.by; b.disabled = v < 1 || v > (b.dataset.step === 'nights' ? 30 : 8); });
+    $('ownL').textContent = S.bed === 'hostel' ? 'Price per bed, per night' : 'Price per room, per night';
+    document.querySelectorAll('[data-p]').forEach(e => {
+      const [g, k] = e.dataset.p.split(':'), o = pick(g, k);
+      e.innerHTML = g === 'move' ? yen(calc({ ...S, move: k }).move / S.people) + '<small>each, whole trip</small>' : (o.from ? 'from ' : '') + yen(o.p) + (g === 'bed' ? '<small>a night</small>' : g === 'eat' ? '<small>a day</small>' : g === 'air' ? '<small>each way</small>' : '');
+    });
+    $('sub').textContent = `${s1(S.nights, 'night')} · ${r.days} days · ${s1(S.people, 'adult')}`;
+    const rows = [
+      ['bed', 'Sleep', S.bed === 'hostel' ? `${s1(r.rooms, 'bed')} × ${s1(S.nights, 'night')}` : `${s1(r.rooms, 'room')} × ${s1(S.nights, 'night')}`, r.bed],
+      ['tax', 'Tokyo hotel tax', S.when === 'new' ? '3% from April 2027' : 'Flat rate per person', r.tax],
+      ['eat', 'Eat', `${pick('eat', S.eat).t} × ${r.days} days`, r.eat],
+      ['air', 'Airport', pick('air', S.air).t + ', both ways', r.air],
+      ['move', 'Get around', pick('move', S.move).t, r.move],
+      ['fun', 'Fun', S.fun.map(k => pick('fun', k).t).join(', '), r.fun],
+      ['extra', 'Shopping and extras', `${yen(S.extra)} a day each`, r.extra]].filter(x => x[3] > 0);
+    $('rows').innerHTML = rows.map(([k, t, d, v]) => `<li${k in last && last[k] !== v ? ' class="hit"' : ''}><span>${t}<small>${d}</small></span><span>${yen(v)}</span></li>`).join('');
+    last = Object.fromEntries(rows.map(x => [x[0], x[3]]));
+    $('totL').textContent = S.people === 1 ? 'Total' : `Total for ${S.people}`;
+    $('totFx').textContent = 'about ' + fx(r.total);
+    $('pp').textContent = fx(r.total / S.people); $('pd').textContent = fx(r.total / S.people / r.days);
+    $('barL').textContent = `${s1(S.nights, 'night')}, per person`; $('barT').textContent = `${yen(r.total / S.people)} · ${fx(r.total / S.people)}`;
+    const t = tip(r); $('tip').style.display = t ? '' : 'none';
+    if (t) $('tipT').innerHTML = `${t[1]} and save <b>${yen(t[0])}</b> (${fx(t[0])}).`;
+    // 合計は数字が動いて止まる
+    cancelAnimationFrame(raf);
+    if (CALM || !shown) { shown = r.total; $('tot').textContent = yen(shown); }
+    else { const a = shown, t0 = performance.now(); (function go(now) { const k = Math.min(1, Math.max(0, now - t0) / 420), e = 1 - (1 - k) ** 3; shown = a + (r.total - a) * e; $('tot').textContent = yen(shown); if (k < 1) raf = requestAnimationFrame(go); })(t0); }
+    try { localStorage.setItem('trip-budget', JSON.stringify(S)); } catch (e) {}
+  }
+
+  // 利用数（値段当てと同じ受け口。cta として記録）
+  let vid = '';
+  try { vid = JSON.parse(localStorage.getItem('jpg-vid') || '""'); if (!vid) { vid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('jpg-vid', JSON.stringify(vid)); } } catch (e) {}
+  function track(x) { try { const b = JSON.stringify({ e: 'cta', x, id: vid }); if (!(navigator.sendBeacon && navigator.sendBeacon('https://jpg-stats.app1008.workers.dev/', b))) fetch('https://jpg-stats.app1008.workers.dev/', { method: 'POST', body: b, keepalive: true }).catch(() => {}); } catch (e) {} }
+  let used = false; const use = () => { if (!used) { used = true; track('trip_use'); } };
+
+  $('f').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) { S[b.dataset.step] += +b.dataset.by; use(); update(); } });
+  $('f').addEventListener('change', e => {
+    const t = e.target;
+    if (t.type === 'radio') { S[t.name] = t.value; if (t.name === 'bed') { S.own = pick('bed', t.value).p; $('own').value = S.own.toLocaleString('en-US'); } }
+    else if (t.type === 'checkbox') S.fun = O.fun.map(o => o.k).filter(k => document.querySelector(`[name=fun][value=${k}]`).checked);
+    else if (t.id === 'cur' || t.id === 'when') S[t.id] = t.value;
+    else if (t.id === 'own' || t.id === 'extra') t.value = S[t.id].toLocaleString('en-US');
+    use(); update();
+  });
+  const num = v => Math.min(999999, +v.normalize('NFKC').replace(/[^0-9]/g, '') || 0);
+  for (const id of ['own', 'extra']) $(id).addEventListener('input', () => {
+    S[id] = num($(id).value);
+    if (id === 'own' && S.bed !== 'hostel') { const m = O.bed.find(o => o.unit === 'room' && o.p === S.own); S.bed = m ? m.k : 'own'; document.querySelectorAll('[name=bed]').forEach(i => i.checked = i.value === S.bed); }
+    use(); update();
+  });
+  $('share').addEventListener('click', async () => {
+    const r = calc(S), text = `My Tokyo trip: ${s1(S.nights, 'night')}, ${yen(r.total / S.people)} (about ${fx(r.total / S.people)}) per person. What would yours cost?`;
+    track('trip_share');
+    if (navigator.share) { try { await navigator.share({ text, url: SITE }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text + '\n' + SITE); $('said').textContent = 'Copied! Paste it anywhere.'; } catch (e) { $('said').textContent = text + ' ' + SITE; }
+  });
+  document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', () => track(a.dataset.cta)));
+  if (PARTNERS.length) $('partners').innerHTML = '<h2 class="h">Book it</h2><p class="hint">Ad: we may earn a commission if you book through these links. You pay the same price.</p><div class="opts two">' + PARTNERS.map(p => `<a class="opt" style="text-decoration:none;color:inherit" target="_blank" rel="sponsored noopener" href="${p.url}" data-partner="${p.t}"><i>${p.e}</i><span><b>${p.t}</b><small>${p.s}</small></span></a>`).join('') + '</div>';
+  $('partners').addEventListener('click', e => { const a = e.target.closest('[data-partner]'); if (a) track('trip_p_' + a.dataset.partner); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => $('bar').classList.toggle('hide', es[es.length - 1].isIntersecting)).observe($('rows'));
+
+  // のれんを揺らす
+  const panel = (id, a, b, y, p, t) => { const dx = Math.sin(t * 1.9 + p) * 7, w = Math.sin(t * 2.7 + p) * 5, m = (a + b) / 2 + dx; $(id).setAttribute('d', `M${a} 12H${b}Q${b} 60 ${b + dx} ${y}Q${(m + b) / 2} ${y + 10 + w} ${m} ${y + 5}T${a + dx} ${y}Q${a} 60 ${a} 12Z`); };
+  const noren = t => { panel('n0', -14, 128, 100, 0, t); panel('n2', 352, 494, 100, 1.6, t); panel('n1', 131, 349, 104, .8, t); };
+  noren(0);
+  if (!CALM) (function go(ms) { if (scrollY < 200) noren(ms / 1000); requestAnimationFrame(go); })(0);
+
+  draw(); update(); track('trip_view');
+})();
+</script>
+</body>
+</html>
