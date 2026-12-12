@@ -30,20 +30,35 @@ TYPE   Dela Gothic One for signs and prices, M PLUS Rounded 1c for everything el
 :root{--sun:#ffd23f;--sun2:#ffc21a;--indigo:#22336b;--indigo2:#1a2754;--red:#e8412c;--red2:#c22f1d;--paper:#fffdf6;--ink:#1d2340;--soft:#5b6185;--mint:#2fb380;--line:#ead9a6;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--sun) radial-gradient(rgba(255,255,255,.35) 1.6px,transparent 1.7px) 0 0/22px 22px;color:var(--ink);font:500 16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+html{overflow-x:clip}
+body{background:var(--sun);color:var(--ink);font:500 16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 .wrap{max-width:480px;margin:0 auto;padding:0 16px 56px}
+body::before{content:"";position:fixed;inset:-44px;z-index:-2;pointer-events:none;background:radial-gradient(rgba(255,255,255,.35) 1.6px,transparent 1.7px) 0 0/22px 22px;animation:drift 5s linear infinite}
+@keyframes drift{to{transform:translate(22px,44px)}}
+#burst{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.wrap.quake{animation:quake .42s linear}
+@keyframes quake{0%,100%{transform:none}15%{transform:translate(-9px,6px) rotate(-.5deg)}30%{transform:translate(8px,-6px) rotate(.5deg)}45%{transform:translate(-6px,-4px)}60%{transform:translate(5px,4px)}80%{transform:translate(-2px,1px)}}
 /* noren */
 .noren{position:relative;height:118px;margin:0 -16px}
-.noren svg{position:absolute;inset:0;width:100%;height:100%}
+.noren svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 .noren h1{position:absolute;left:0;right:0;top:22px;margin:0;text-align:center;font:400 2.1rem/1 "Dela Gothic One",sans-serif;color:#fff;letter-spacing:.06em;text-shadow:0 3px 0 rgba(0,0,0,.18)}
 .noren p{position:absolute;left:0;right:0;top:66px;margin:0;text-align:center;color:#cfd6ff;font-weight:700;font-size:.9rem}
 /* tag */
 .stage{position:relative;display:flex;justify-content:center;padding:30px 0 22px}
 .string{position:absolute;top:0;left:50%;width:2px;height:34px;background:var(--indigo);transform:translateX(-1px)}
-.tag{position:relative;width:min(300px,86%);background:var(--paper);border-radius:22px 22px 26px 26px;padding:34px 18px 20px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.12),0 2px 0 var(--line) inset;transform-origin:50% -4px;animation:swing 2.6s ease-in-out .2s 1 both}
+.tag{position:relative;width:min(300px,86%);background:var(--paper);border-radius:22px 22px 26px 26px;padding:34px 18px 20px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.12),0 2px 0 var(--line) inset;transform-origin:50% -4px;animation:swing 2.6s ease-in-out .2s 1 both,sway 4.2s ease-in-out 2.8s infinite}
 .tag::before{content:"";position:absolute;top:12px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--sun);box-shadow:inset 0 2px 0 rgba(0,0,0,.18)}
-.tag.bump{animation:bump .5s ease}
-.tag.shake{animation:shake .45s ease}
+.tag.shake{animation:shake .45s ease,sway 4.2s ease-in-out .45s infinite}
+.tag.flip{animation:flip .62s cubic-bezier(.4,0,.3,1),sway 4.2s ease-in-out .62s infinite}
+@keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.6deg)}}
+@keyframes flip{0%{transform:perspective(900px) rotate(-1deg) rotateY(0)}45%{transform:perspective(900px) rotate(-1deg) rotateY(90deg)}46%{transform:perspective(900px) rotate(-1deg) rotateY(-90deg) scale(1.08)}100%{transform:perspective(900px) rotate(-1deg) rotateY(0) scale(1)}}
+.price.wait{animation:wait 3.6s ease-in-out 3s infinite}
+@keyframes wait{0%,84%,100%{transform:none}87%{transform:translateX(-4px) rotate(-2deg)}90%{transform:translateX(4px) rotate(2deg)}93%{transform:translateX(-3px)}96%{transform:translateX(3px)}}
+/* 判子：値札の上にドンと落ちて消える */
+.slam{position:absolute;z-index:6;right:calc(50% - 168px);top:44px;width:112px;height:112px;border:7px solid var(--red);border-radius:50%;background:rgba(255,253,246,.9);color:var(--red);display:grid;place-content:center;text-align:center;font:800 3.2rem/1 "M PLUS Rounded 1c",sans-serif;pointer-events:none;animation:slam 1.25s linear both}
+.slam small{display:block;font-size:.8rem;margin-top:4px}
+.slam.up{color:var(--indigo);border-color:var(--indigo)}
+@keyframes slam{0%{transform:rotate(-26deg) scale(3);opacity:0}9%{transform:rotate(-12deg) scale(.92);opacity:1}14%,78%{transform:rotate(-12deg) scale(1);opacity:1}100%{transform:rotate(-12deg) scale(1);opacity:0}}
 .emo{font-size:5rem;line-height:1.05;display:block;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08))}
 .item{font-weight:800;font-size:1.12rem;line-height:1.3;margin:8px 0 2px;text-wrap:balance}
 .detail{color:var(--soft);font-size:.85rem;margin:0}
@@ -51,7 +66,6 @@ body{background:var(--sun) radial-gradient(rgba(255,255,255,.35) 1.6px,transpare
 .price.reveal{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes swing{0%{transform:rotate(-9deg)}25%{transform:rotate(6deg)}50%{transform:rotate(-3deg)}75%{transform:rotate(1.5deg)}100%{transform:rotate(-1deg)}}
 @keyframes shake{0%,100%{transform:rotate(-1deg)}20%{transform:rotate(-7deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
-@keyframes bump{0%{transform:rotate(-1deg) scale(1)}40%{transform:rotate(-1deg) scale(1.05)}100%{transform:rotate(-1deg) scale(1)}}
 @keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
 /* coins */
 .coins{display:flex;justify-content:center;gap:8px;margin:2px 0 14px}
@@ -124,32 +138,33 @@ footer a{color:inherit}
 /* petals */
 .petal{position:fixed;top:-20px;width:12px;height:10px;border-radius:10px 0 10px 0;background:#ff9fb0;pointer-events:none;animation:fall linear forwards;z-index:9}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.petal{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.petal,.slam,#burst{display:none}}
 .lab-back{display:inline-block;margin:10px 0 4px;font-size:.8rem;font-weight:700;color:var(--indigo);text-decoration:none;background:var(--paper);border:2px solid var(--indigo);border-radius:999px;padding:.25em .8em}
 </style>
 </head>
 <body>
-<div class="wrap">
+<canvas id="burst" aria-hidden="true"></canvas>
+<div class="wrap" id="wrap">
   <a class="lab-back" href="https://jcostlab.pages.dev/">← Japan Cost of Living Lab</a>
-  <header class="noren" aria-label="Japan Price Guess">
+  <header class="noren" id="noren" aria-label="Japan Price Guess">
     <svg viewBox="0 0 480 118" preserveAspectRatio="none" aria-hidden="true">
+      <path id="nb" d="M0 12H480V96H0Z" fill="#141f48"/>
+      <path id="n0" d="M0 12H128V104Q64 118 0 104Z" fill="#22336b"/>
+      <path id="n2" d="M352 12H480V104Q416 118 352 104Z" fill="#22336b"/>
+      <path id="n1" d="M131 12H349V108Q240 122 131 108Z" fill="#26397a"/>
       <rect x="0" y="0" width="480" height="12" fill="#6b4a2b"/>
-      <path d="M0 12H128V104Q64 118 0 104Z" fill="#22336b"/>
-      <path d="M131 12H349V108Q240 122 131 108Z" fill="#26397a"/>
-      <path d="M352 12H480V104Q416 118 352 104Z" fill="#22336b"/>
-      <g fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"><path d="M14 96q18-10 36 0t36 0"/><path d="M180 100q20-10 40 0t40 0 40 0"/><path d="M372 96q18-10 36 0t36 0"/></g>
     </svg>
     <h1>値段当て</h1>
     <p>Japan Price Guess · <span id="dayLabel"></span></p>
   </header>
 
-  <div class="stage">
+  <div class="stage" id="stage">
     <div class="string"></div>
     <section class="tag" id="tag" aria-live="polite">
       <span class="emo" id="emoji"></span>
       <p class="item" id="item"></p>
       <p class="detail" id="detail"></p>
-      <span class="price" id="price">¥ ???</span>
+      <span class="price wait" id="price">¥ ???</span>
     </section>
   </div>
 
@@ -211,6 +226,7 @@ footer a{color:inherit}
   const MAX = 6, HIT = 0.25, NEAR = 0.50, BULL = 0.05;
   const Q = window.QUESTIONS;
   const $ = id => document.getElementById(id);
+  const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches; // 動きを減らす設定の人には出さない
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const yen = n => '¥' + n.toLocaleString('en-US');
@@ -287,13 +303,20 @@ footer a{color:inherit}
     $('empty').style.display = state.guesses.length ? 'none' : '';
     $('coins').innerHTML = Array.from({ length: MAX }, (_, i) => `<span class="coin${i < state.guesses.length ? ' used' : ''}">¥</span>`).join('');
     $('guess').disabled = $('go').disabled = state.done;
-    renderRange();
-    if (state.done) {
+    if (!state.done) { renderRange(); return; }
+    const open = () => {
+      renderRange();
       $('price').textContent = yen(q.price);
+      $('price').classList.remove('wait');
       if (last) $('price').classList.add('reveal');
-      showResult(last);
-      setLinks();
-    }
+    };
+    setLinks();
+    if (!last) { open(); showResult(false); return; }
+    // 値札が裏返る途中（真横を向いた瞬間）で答えに差し替える
+    if (CALM) { open(); showResult(true); return; }
+    setTimeout(() => { wiggle('flip'); setTimeout(open, 280); }, state.won ? 0 : 900);
+    if (state.won) { setTimeout(() => { slam({ cls: 'hit', kanji: '正' }); petals(); }, 420); }
+    setTimeout(() => showResult(true), state.won ? 1700 : 2300);
   }
 
   function stats() { return load('jpg-stats', { played: 0, wins: 0, streak: 0, lastWinDay: 0 }); }
@@ -320,8 +343,7 @@ footer a{color:inherit}
     $('sWin').textContent = s.played ? Math.round(s.wins / s.played * 100) + '%' : '0%';
     $('sStreak').textContent = s.streak;
     if (fresh) {
-      if (state.won) petals();
-      setTimeout(() => $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
+      setTimeout(() => $('result').scrollIntoView({ behavior: CALM ? 'auto' : 'smooth', block: 'start' }), 50);
     }
   }
 
@@ -339,9 +361,66 @@ footer a{color:inherit}
     }
   }
 
-  function wiggle(cls) {
-    const t = $('tag');
-    t.classList.remove('bump', 'shake'); void t.offsetWidth; t.classList.add(cls);
+  // ---- 動き（ショート動画とそろえる） ----
+  function replay(el, cls, all) { el.classList.remove(...(all || [cls])); void el.offsetWidth; el.classList.add(cls); }
+  function wiggle(cls) { replay($('tag'), cls, ['shake', 'flip']); }
+
+  function slam(j) {
+    if (CALM) return;
+    document.querySelectorAll('.slam').forEach(x => x.remove());
+    const el = document.createElement('div');
+    el.className = 'slam ' + (j.dir === 'up' ? 'up' : '');
+    el.setAttribute('aria-hidden', 'true');
+    el.textContent = j.kanji;
+    const sm = document.createElement('small');
+    sm.textContent = j.cls === 'hit' ? 'CORRECT' : j.dir === 'up' ? 'HIGHER' : 'LOWER';
+    el.appendChild(sm);
+    $('stage').appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+    setTimeout(() => { replay($('wrap'), 'quake'); burst(j.cls === 'hit' ? '#ffffff' : j.dir === 'up' ? '#22336b' : '#e8412c'); gustAt = performance.now(); }, 100);
+  }
+
+  // 集中線：値札のうしろから0.6秒だけ
+  function burst(color) {
+    const cv = $('burst'), c = cv.getContext('2d'), w = cv.width = innerWidth, h = cv.height = innerHeight;
+    const r = $('tag').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, R = Math.hypot(w, h), t0 = performance.now();
+    (function draw(now) {
+      const k = (now - t0) / 600;
+      c.clearRect(0, 0, w, h);
+      if (k >= 1) return;
+      c.globalAlpha = k < .4 ? .9 : .9 * (1 - (k - .4) / .6);
+      c.fillStyle = color;
+      for (let i = 0; i < 110; i++) {
+        const a = Math.random() * Math.PI * 2, d = .004 + Math.random() * .022, r0 = 130 + Math.random() * 110;
+        c.beginPath(); c.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0);
+        c.lineTo(x + Math.cos(a - d) * R, y + Math.sin(a - d) * R);
+        c.lineTo(x + Math.cos(a + d) * R, y + Math.sin(a + d) * R); c.fill();
+      }
+      requestAnimationFrame(draw);
+    })(t0);
+  }
+
+  // のれん：3枚の布を風で揺らす。開いた時と判子の瞬間は大きくあおる
+  let gustAt = performance.now();
+  if (!CALM) {
+    let seen = true, prev = 0;
+    const pan = (id, x0, x1, yb, ph, k, t, g) => {
+      const dx = (Math.sin(t * 2.1 + ph) * 7 + Math.sin(t * 3.7 + ph * 2) * 3) * k + g * 18 * k;
+      const dy = Math.sin(t * 2.6 + ph) * 2.5 - Math.abs(g) * 10 * k, w = Math.sin(t * 3.1 + ph) * 7 + g * 8;
+      const l = x0 + dx, r = x1 + dx, m = (x0 + x1) / 2 + dx, y = yb + dy, f = n => n.toFixed(1);
+      $(id).setAttribute('d', `M${x0} 11H${x1}C${x1} 42 ${f(r - dx * .4)} 70 ${f(r)} ${f(y)}Q${f(m + (x1 - x0) * .22)} ${f(y + 8 + w)} ${f(m)} ${f(y + 5)}T${f(l)} ${f(y)}C${f(l - dx * .4)} 70 ${x0} 42 ${x0} 11Z`);
+    };
+    const tick = now => {
+      if (!seen) return;
+      requestAnimationFrame(tick);
+      if (now - prev < 30) return;
+      prev = now;
+      const t = now / 1000, s = Math.max(0, (now - gustAt) / 1000), g = Math.exp(-s * 2.2) * Math.cos(s * 9);
+      pan('nb', -40, 520, 88, .4, .35, t, g); pan('n0', -40, 129, 98, 0, 1, t, g);
+      pan('n1', 131, 349, 101, .7, 1, t, g); pan('n2', 351, 520, 98, 1.4, 1, t, g);
+    };
+    requestAnimationFrame(tick);
+    new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v && !seen) { seen = true; requestAnimationFrame(tick); } else seen = v; }).observe($('noren'));
   }
 
   $('form').addEventListener('submit', e => {
@@ -357,7 +436,7 @@ footer a{color:inherit}
     save(KEY, state);
     track('guess', { n: state.guesses.length });
     if (state.done) track(state.won ? 'win' : 'lose', { n: state.guesses.length });
-    wiggle(j.cls === 'hit' ? 'bump' : 'shake');
+    if (j.cls !== 'hit') { wiggle('shake'); slam(j); }
     render(true);
   });
 
