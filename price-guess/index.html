@@ -131,6 +131,16 @@ button{font:400 1.15rem "Dela Gothic One",sans-serif;border:0;border-radius:16px
 .next a i{font-style:normal;font-size:1.6rem}
 .next a b{display:block;font-weight:800}
 .next a small{color:var(--soft)}
+/* 旅行の予算ページへの入口（遊ぶ前は下、答えた後は共有の下） */
+.trip{display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;color:#fff;background:var(--red);border-radius:16px;padding:12px 16px;margin-top:14px;box-shadow:0 5px 0 var(--red2);transition:transform .08s,box-shadow .08s}
+.trip:active{transform:translateY(4px);box-shadow:0 1px 0 var(--red2)}
+.trip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.trip i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-style:normal;font-size:1.5rem;animation:nod 4s ease-in-out 2s infinite}
+.trip span{flex:1}.trip small{display:block;font-weight:700;font-size:.85rem}.trip b{display:block;font:400 1.08rem/1.25 "Dela Gothic One",sans-serif}
+.trip em{font:400 1.4rem "Dela Gothic One";font-style:normal}
+.trip.pre{margin-top:26px;color:var(--ink);background:var(--paper);border:3px solid var(--indigo);box-shadow:0 5px 0 var(--indigo)}
+.trip.pre i{background:var(--sun)}.trip.pre small{color:var(--soft)}.trip.pre em{color:var(--red)}
+.result.show~.trip.pre{display:none}
 /* how to play：木札 */
 .how{margin-top:26px}
 .how summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;color:#fff;font:400 1.1rem/1.2 "Dela Gothic One",sans-serif;background:repeating-linear-gradient(178deg,rgba(255,255,255,.05) 0 3px,transparent 3px 11px),#7d5733;box-shadow:0 5px 0 #553a20;transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
@@ -179,12 +189,14 @@ footer a{color:inherit}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.petal,.slam,#burst{display:none}}
 .lab-back{display:inline-block;margin:10px 0 4px;font-size:.8rem;font-weight:700;color:var(--indigo);text-decoration:none;background:var(--paper);border:2px solid var(--indigo);border-radius:999px;padding:.25em .8em}
+.topbar{display:flex;justify-content:space-between;gap:8px}.topbar .lab-back{white-space:nowrap}.to-trip{background:var(--indigo);color:#fff}
+@media(max-width:359px){.to-trip{display:none}}
 </style>
 </head>
 <body>
 <canvas id="burst" aria-hidden="true"></canvas>
 <div class="wrap" id="wrap">
-  <a class="lab-back" href="https://jcostlab.pages.dev/">← Japan Cost of Living Lab</a>
+  <div class="topbar"><a class="lab-back" href="https://jcostlab.pages.dev/">← Japan Cost of Living Lab</a><a class="lab-back to-trip" href="https://jcostlab.pages.dev/tokyo-trip-budget/" data-cta="tripbudget_nav">🧾 Trip budget</a></div>
   <header class="noren" id="noren" aria-label="Japan Price Guess">
     <svg viewBox="0 0 480 118" preserveAspectRatio="none" aria-hidden="true">
       <path id="nb" d="M0 12H480V96H0Z" fill="#141f48"/>
@@ -235,6 +247,7 @@ footer a{color:inherit}
     <button class="share" data-in="rise" id="share" type="button">Share my result</button>
     <div class="sns" data-in="rise"><a id="toFb" target="_blank" rel="noopener">Facebook</a><a id="toWa" target="_blank" rel="noopener">WhatsApp</a><a id="toRd" target="_blank" rel="noopener">Reddit</a><a id="toX" target="_blank" rel="noopener">X</a><a id="toTh" target="_blank" rel="noopener">Threads</a><button id="copy" type="button">Copy</button></div>
     <p class="copied" id="copied"></p>
+    <a class="trip" href="https://jcostlab.pages.dev/tokyo-trip-budget/" data-in="rise" data-cta="tripbudget"><i>🧾</i><span><small>That was one price.</small><b>What would your whole trip cost?</b></span><em aria-hidden="true">→</em></a>
     <div class="stats" data-in="rise">
       <div><b id="sPlayed">0</b><span>Played</span></div>
       <div><b id="sWin">0%</b><span>Win rate</span></div>
@@ -242,14 +255,13 @@ footer a{color:inherit}
     </div>
     <p style="margin:16px 0 0;font-weight:800">A new item drops tomorrow. Come back!</p>
     <div class="next">
-      <h3>So what does a whole trip cost?</h3>
-      <p>You know one price now. Add up the rest.</p>
-      <a href="https://jcostlab.pages.dev/tokyo-trip-budget/" data-in="rise" data-cta="tripbudget"><i>🧾</i><span><b>Build your Tokyo trip receipt</b><small>Hotel, food, trains and fun. Free.</small></span></a>
-      <h3 style="margin-top:22px">Dreaming of living there?</h3>
+      <h3>Dreaming of living there?</h3>
       <a href="https://jcostlab.pages.dev/tokyo-move-in-cost-quick-calculator/" data-in="rise" data-cta="calculator"><i>🧮</i><span><b>Free move-in cost calculator</b><small>See what you pay before you get the keys</small></span></a>
       <a href="https://jcostlab.pages.dev/tokyo-first-90-days-rent-desk/" data-in="rise" data-cta="rentdesk"><i>🗝️</i><span><b>Tokyo First 90 Days Rent Desk</b><small>Workbook for your salary, savings and apartment quotes</small></span></a>
     </div>
   </section>
+
+  <a class="trip pre" id="tripPre" href="https://jcostlab.pages.dev/tokyo-trip-budget/" data-in="rise" data-cta="tripbudget_top"><i>🧾</i><span><small>Planning a trip?</small><b>Build your Tokyo trip budget</b></span><em aria-hidden="true">→</em></a>
 
   <details class="how" id="how" data-in="rise">
     <summary><i aria-hidden="true">?</i>How to play</summary>
