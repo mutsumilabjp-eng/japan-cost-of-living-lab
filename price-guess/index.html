@@ -87,11 +87,12 @@ input{width:100%;font:800 1.35rem "M PLUS Rounded 1c",sans-serif;padding:14px 14
 input::placeholder{color:#a9aec8;font-weight:700;font-size:1rem}
 input:focus{outline:3px solid #fff;outline-offset:2px}
 button{font:400 1.15rem "Dela Gothic One",sans-serif;border:0;border-radius:16px;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gobox{display:flex}
 .go{padding:0 20px;background:var(--red);box-shadow:0 5px 0 var(--red2);transition:transform .08s,box-shadow .08s}
 .go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--red2)}
 .go:disabled{background:#c9c3ad;box-shadow:0 5px 0 #aaa38a;cursor:default}
 /* receipt */
-.receipt{background:var(--paper);padding:14px 16px 22px;margin-bottom:6px;position:relative;filter:drop-shadow(0 5px 0 rgba(0,0,0,.08));--z:linear-gradient(-45deg,transparent 7px,var(--paper) 0) 0 100%/14px 14px repeat-x,linear-gradient(45deg,transparent 7px,var(--paper) 0) 0 100%/14px 14px repeat-x}
+.receipt{background:var(--paper);padding:18px 16px 22px;margin-bottom:6px;position:relative;filter:drop-shadow(0 5px 0 rgba(0,0,0,.08));--z:linear-gradient(-45deg,transparent 7px,var(--paper) 0) 0 100%/14px 14px repeat-x,linear-gradient(45deg,transparent 7px,var(--paper) 0) 0 100%/14px 14px repeat-x}
 .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:linear-gradient(-45deg,transparent 7px,var(--paper) 0) 0 0/14px 14px repeat-x,linear-gradient(45deg,transparent 7px,var(--paper) 0) 0 0/14px 14px repeat-x;transform:scaleY(-1)}
 .receipt h2{margin:0 0 6px;font-size:.8rem;color:var(--soft);font-weight:700;text-align:center;border-bottom:2px dashed var(--line);padding-bottom:8px}
 .receipt ol{list-style:none;margin:0;padding:0}
@@ -130,9 +131,47 @@ button{font:400 1.15rem "Dela Gothic One",sans-serif;border:0;border-radius:16px
 .next a i{font-style:normal;font-size:1.6rem}
 .next a b{display:block;font-weight:800}
 .next a small{color:var(--soft)}
-.how{margin-top:22px;background:rgba(255,255,255,.55);border-radius:16px;padding:12px 16px;font-size:.9rem}
-.how summary{cursor:pointer;font-weight:800}
-.how p{margin:8px 0 0}
+/* how to play：木札 */
+.how{margin-top:26px}
+.how summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;color:#fff;font:400 1.1rem/1.2 "Dela Gothic One",sans-serif;background:repeating-linear-gradient(178deg,rgba(255,255,255,.05) 0 3px,transparent 3px 11px),#7d5733;box-shadow:0 5px 0 #553a20;transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
+.how summary::-webkit-details-marker{display:none}
+.how summary:active{transform:translateY(4px);box-shadow:0 1px 0 #553a20}
+.how summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.how summary i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sun);color:#553a20;display:grid;place-items:center;font-style:normal;animation:nod 4s ease-in-out 3s infinite}
+.how summary::after{content:"";margin-left:auto;width:11px;height:11px;border:solid #fff;border-width:0 4px 4px 0;transform:translateY(-3px) rotate(45deg);transition:transform .3s}
+.how.on summary::after{transform:translateY(3px) rotate(225deg)}
+@keyframes nod{0%,80%,100%{transform:none}85%{transform:rotate(-18deg) scale(1.12)}90%{transform:rotate(14deg) scale(1.12)}95%{transform:rotate(-8deg)}}
+.how-in{overflow:hidden}
+.how-card{background:var(--paper);border-radius:0 0 18px 18px;margin:0 10px 6px;padding:20px 16px 16px;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.how-card p b{white-space:nowrap}
+.how-card p{margin:0;font-size:.95rem;line-height:1.5}
+.how-card .lead{display:flex;align-items:center;gap:12px;font-weight:700}
+.how-card .lead .coin{flex:none;width:38px;height:38px;font-size:1rem}
+.marks{list-style:none;margin:14px 0;padding:12px 0;border:dashed var(--line);border-width:2px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.marks li{display:flex;align-items:center;gap:10px;font-size:.82rem;line-height:1.3;color:var(--soft)}
+.marks b{display:block;color:var(--ink);font-size:.95rem}
+.how.on .step{animation:rise .4s ease backwards;animation-delay:calc(var(--i)*90ms + 80ms)}
+.how.on .marks .hanko{animation-delay:calc(var(--i)*110ms + 220ms)}
+/* 下半分の登場 */
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes fromL{from{opacity:0;transform:translateX(-70px)}60%{transform:translateX(6px)}}
+@keyframes fromR{from{opacity:0;transform:translateX(90px) rotate(8deg)}60%{transform:translateX(-7px) rotate(-2deg)}}
+@keyframes drop{0%{opacity:0;transform:translateY(-150px) rotate(-200deg)}55%{opacity:1;transform:translateY(0) rotate(0)}72%{transform:translateY(-16px)}86%{transform:translateY(0)}93%{transform:translateY(-4px)}}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0 round 99px)}to{clip-path:inset(0 0 0 0 round 99px)}}
+@keyframes print{from{clip-path:inset(0 -10px 100% -10px);transform:translateY(-10px)}to{clip-path:inset(0 -10px -24px -10px);transform:none}}
+@keyframes toss{0%{opacity:1;transform:none;background:radial-gradient(circle at 35% 30%,#fff7c9,#f6c443 55%,#d39b16);color:#9a6a00}55%{opacity:1;transform:translateY(-50px) rotateY(540deg) scale(1.2);background:radial-gradient(circle at 35% 30%,#fff7c9,#f6c443 55%,#d39b16);color:#9a6a00}100%{opacity:.55;transform:translateY(3px) rotateY(1080deg) scale(.85)}}
+@keyframes beat{0%,70%,100%{transform:none}78%{transform:scale(1.07) rotate(-2deg)}86%{transform:scale(.98)}93%{transform:scale(1.03) rotate(1deg)}}
+.anim [data-in]:not(.in){opacity:0}
+.anim .in[data-in=rise]{animation:rise .5s cubic-bezier(.2,1.3,.4,1) var(--d,0ms) backwards}
+.anim .in[data-in=left]{animation:fromL .55s ease-out var(--d,0ms) backwards}
+.anim .in[data-in=right]{animation:fromR .6s ease-out var(--d,0ms) backwards}
+.anim .in[data-in=print]{animation:print 1s steps(11) var(--d,0ms) backwards}
+.anim .in.range .fill{animation:sweep .8s ease-out calc(var(--d,0ms) + 250ms) backwards}
+.coins.deal .coin{animation:drop .75s ease-in calc(var(--i)*90ms + 350ms) backwards}
+.coin.spent{animation:toss .7s ease-out}
+.go.call{animation:beat 2.6s ease-in-out 2.4s infinite}
+.slot{position:relative;z-index:2;height:12px;border-radius:99px;background:var(--indigo2);box-shadow:0 2px 0 rgba(255,255,255,.4),inset 0 3px 0 rgba(0,0,0,.35);margin:0 -5px -6px}
+.receipt li:not(:last-child),.receipt li:not(:last-child) .hanko{animation:none}
 footer{margin-top:22px;font-size:.75rem;color:#5d5530;line-height:1.55;text-align:center}
 footer a{color:inherit}
 /* petals */
@@ -170,19 +209,20 @@ footer a{color:inherit}
 
   <div class="coins" id="coins" aria-label="Tries left"></div>
 
-  <div class="range" id="range">
+  <div class="range" id="range" data-in="rise">
     <p id="rangeText">How much in Tokyo? Make your first guess.</p>
     <div class="track"><div class="fill" id="fill"></div><div id="pins"></div></div>
   </div>
 
   <form id="form" autocomplete="off">
-    <label class="yen" for="guess"><span>¥</span>
+    <label class="yen" for="guess" data-in="left"><span>¥</span>
       <input id="guess" type="text" inputmode="numeric" placeholder="Your guess" aria-label="Your guess in yen">
     </label>
-    <button class="go" id="go" type="submit">Guess!</button>
+    <span class="gobox" data-in="right"><button class="go call" id="go" type="submit">Guess!</button></span>
   </form>
 
-  <section class="receipt">
+  <div class="slot" data-in="rise" aria-hidden="true"></div>
+  <section class="receipt" data-in="print">
     <h2>Your receipt</h2>
     <ol id="rows"></ol>
     <p class="empty" id="empty">No guesses yet. Trust your gut!</p>
@@ -190,12 +230,12 @@ footer a{color:inherit}
 
   <section class="result" id="result">
     <div class="big" id="big"><div><strong id="bigWord"></strong><small id="bigSub"></small></div></div>
-    <p class="verdict" id="verdict"></p>
-    <p class="note" id="note"></p>
-    <button class="share" id="share" type="button">Share my result</button>
-    <div class="sns"><a id="toX" target="_blank" rel="noopener">Post on X</a><a id="toWa" target="_blank" rel="noopener">WhatsApp</a><button id="copy" type="button">Copy</button></div>
+    <p class="verdict" data-in="rise" id="verdict"></p>
+    <p class="note" data-in="rise" id="note"></p>
+    <button class="share" data-in="rise" id="share" type="button">Share my result</button>
+    <div class="sns" data-in="rise"><a id="toX" target="_blank" rel="noopener">Post on X</a><a id="toWa" target="_blank" rel="noopener">WhatsApp</a><button id="copy" type="button">Copy</button></div>
     <p class="copied" id="copied"></p>
-    <div class="stats">
+    <div class="stats" data-in="rise">
       <div><b id="sPlayed">0</b><span>Played</span></div>
       <div><b id="sWin">0%</b><span>Win rate</span></div>
       <div><b id="sStreak">0</b><span>Day streak</span></div>
@@ -204,17 +244,26 @@ footer a{color:inherit}
     <div class="next">
       <h3>Dreaming of Tokyo life?</h3>
       <p>Daily prices are the fun part. Moving in costs much more than the first month's rent.</p>
-      <a href="https://jcostlab.pages.dev/tokyo-move-in-cost-quick-calculator/" data-cta="calculator"><i>🧮</i><span><b>Free move-in cost calculator</b><small>See what you pay before you get the keys</small></span></a>
-      <a href="https://jcostlab.pages.dev/tokyo-first-90-days-rent-desk/" data-cta="rentdesk"><i>🗝️</i><span><b>Tokyo First 90 Days Rent Desk</b><small>Workbook for your salary, savings and apartment quotes</small></span></a>
+      <a href="https://jcostlab.pages.dev/tokyo-move-in-cost-quick-calculator/" data-in="rise" data-cta="calculator"><i>🧮</i><span><b>Free move-in cost calculator</b><small>See what you pay before you get the keys</small></span></a>
+      <a href="https://jcostlab.pages.dev/tokyo-first-90-days-rent-desk/" data-in="rise" data-cta="rentdesk"><i>🗝️</i><span><b>Tokyo First 90 Days Rent Desk</b><small>Workbook for your salary, savings and apartment quotes</small></span></a>
     </div>
   </section>
 
-  <details class="how">
-    <summary>How to play</summary>
-    <p>Guess the average price in Tokyo, in yen. You have 6 coins, one per guess. Each guess gets a stamp: 高 means go higher, 安 means go lower. A yellow 近 means within 50%. Land within 25% and you get the red 正 stamp. Within 5% earns the ぴったり (bullseye) badge. One new item every day.</p>
+  <details class="how" id="how" data-in="rise">
+    <summary><i aria-hidden="true">?</i>How to play</summary>
+    <div class="how-in" id="howIn"><div class="how-card">
+      <p class="lead step" style="--i:0"><span class="coin" aria-hidden="true">¥</span><span>Guess the average price in Tokyo, in yen. You have 6 coins, one per guess.</span></p>
+      <ul class="marks">
+        <li class="step" style="--i:1"><span class="hanko up" lang="ja">高</span><span><b>Go higher</b>Your guess is too low</span></li>
+        <li class="step" style="--i:2"><span class="hanko down" lang="ja">安</span><span><b>Go lower</b>Your guess is too high</span></li>
+        <li class="step" style="--i:3"><span class="hanko near" lang="ja">近</span><span><b>So close</b>Within 50%</span></li>
+        <li class="step" style="--i:4"><span class="hanko hit" lang="ja">正</span><span><b>You win!</b>Within 25%</span></li>
+      </ul>
+      <p class="step" style="--i:5">🎯 Within 5% earns the <b lang="ja">ぴったり</b> (bullseye) badge. One new item every day.</p>
+    </div></div>
   </details>
 
-  <footer>
+  <footer data-in="rise">
     Prices: <span id="source"></span><br>Averages for the Tokyo 23 wards. Real prices vary by shop and area.<br>Anonymous play counts only, no cookies or personal data.<br>Made by <a href="https://jcostlab.pages.dev/">Japan Cost of Living Lab</a>.
   </footer>
 </div>
@@ -301,8 +350,9 @@ footer a{color:inherit}
       return `<li><span class="n">${i + 1}</span><span class="g">${yen(g)}</span><span class="say">${j.say}</span><span class="hanko ${j.cls}">${j.kanji}</span></li>`;
     }).join('');
     $('empty').style.display = state.guesses.length ? 'none' : '';
-    $('coins').innerHTML = Array.from({ length: MAX }, (_, i) => `<span class="coin${i < state.guesses.length ? ' used' : ''}">¥</span>`).join('');
+    $('coins').innerHTML = Array.from({ length: MAX }, (_, i) => `<span class="coin${i < state.guesses.length ? ' used' : ''}${last && i === state.guesses.length - 1 ? ' spent' : ''}" style="--i:${i}">¥</span>`).join('');
     $('guess').disabled = $('go').disabled = state.done;
+    if (state.guesses.length) { $('go').classList.remove('call'); $('coins').classList.remove('deal'); }
     if (!state.done) { renderRange(); return; }
     const open = () => {
       renderRange();
@@ -467,6 +517,47 @@ footer a{color:inherit}
   $('toX').addEventListener('click', () => { setLinks(); track('share', { x: 'x' }); });
   $('toWa').addEventListener('click', () => { setLinks(); track('share', { x: 'wa' }); });
   document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', () => track('cta', { x: a.dataset.cta })));
+
+  // 下半分：画面に入った順に登場させる（動きを減らす設定では最初から表示）
+  if (!CALM && 'IntersectionObserver' in window) {
+    $('wrap').classList.add('anim');
+    if (!state.guesses.length) $('coins').classList.add('deal');
+    const t0 = performance.now();
+    const io = new IntersectionObserver(es => {
+      let k = 0;
+      const first = performance.now() - t0 < 500 ? 750 : 0; // 開いた直後はコインのあとに続ける
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        e.target.style.setProperty('--d', first + k++ * 110 + 'ms');
+        e.target.classList.add('in');
+      });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('[data-in]').forEach(el => io.observe(el));
+  }
+
+  // How to play：高さをなめらかに開け閉めする
+  const how = $('how'), howIn = $('howIn');
+  let howAnim = null;
+  how.querySelector('summary').addEventListener('click', e => {
+    if (CALM || !howIn.animate) return;
+    e.preventDefault();
+    const opening = !how.classList.contains('on');
+    const from = how.open ? howIn.offsetHeight : 0;
+    if (howAnim) howAnim.cancel();
+    if (opening) how.open = true;
+    how.classList.toggle('on', opening);
+    const to = opening ? howIn.scrollHeight : 0;
+    howAnim = howIn.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: opening ? 420 : 260, easing: opening ? 'cubic-bezier(.2,1.1,.4,1)' : 'ease-in' });
+    howAnim.onfinish = () => { howAnim = null; if (!opening) how.open = false; };
+    // 広がる分だけ画面も送り、中身が下に隠れないようにする
+    const follow = () => {
+      const r = how.getBoundingClientRect(), over = Math.min(r.bottom + 12 - innerHeight, r.top - 12);
+      if (over > 0) scrollBy(0, over);
+      if (howAnim && opening) requestAnimationFrame(follow);
+    };
+    if (opening) requestAnimationFrame(follow);
+  });
 
   render(false);
 }
