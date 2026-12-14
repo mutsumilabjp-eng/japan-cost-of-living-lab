@@ -215,8 +215,10 @@ footer{margin-top:26px;font-size:.78rem;color:#5d5530;text-align:center}footer a
       { k: 'skytree', e: '🗼', t: 'Tokyo Skytree', p: 1800, from: 1 }, { k: 'tnm', e: '🏛️', t: 'National Museum', p: 1000 },
       { k: 'karaoke', e: '🎤', t: 'Karaoke, 1 hour', p: 1208 }, { k: 'bath', e: '♨️', t: 'Big bath complex', p: 2980 }]
   };
-  // 提携リンク。登録が済んだら {e,t,s,url} を足す。空のあいだは何も出ない
-  const PARTNERS = [];
+  // 提携リンク。登録が済んだら {e,t,s,k,url} を足す（k は計測用の短い名前）。空のあいだは何も出ない
+  const PARTNERS = [
+    { e: '🍢', t: 'Guided food tours in Tokyo', s: 'Arigato Travel. Most run about 3 hours, ¥13,500 and up (checked Dec 14, 2026)', k: 'arigato', url: 'https://tours.arigatojapan.co.jp/?rfsn=9455255.9ba343' }
+  ];
 
   const DEF = { nights: 5, people: 2, cur: 'USD', when: 'old', bed: 'biz', own: 15000, eat: 'mid', air: 'sky', move: 'pass', fun: ['shibuya', 'teamlab'], extra: 2000 };
   let S = { ...DEF };
@@ -333,7 +335,7 @@ footer{margin-top:26px;font-size:.78rem;color:#5d5530;text-align:center}footer a
     try { await navigator.clipboard.writeText(text + '\n' + SITE); $('said').textContent = 'Copied! Paste it anywhere.'; } catch (e) { $('said').textContent = text + ' ' + SITE; }
   });
   document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', () => track(a.dataset.cta)));
-  if (PARTNERS.length) $('partners').innerHTML = '<h2 class="h">Book it</h2><p class="hint">Ad: we may earn a commission if you book through these links. You pay the same price.</p><div class="opts two">' + PARTNERS.map(p => `<a class="opt" style="text-decoration:none;color:inherit" target="_blank" rel="sponsored noopener" href="${p.url}" data-partner="${p.t}"><i>${p.e}</i><span><b>${p.t}</b><small>${p.s}</small></span></a>`).join('') + '</div>';
+  if (PARTNERS.length) $('partners').innerHTML = '<h2 class="h">Book it</h2><p class="hint">Ad: we may earn a commission if you book through these links. You pay the same price.</p><div class="opts' + (PARTNERS.length > 1 ? ' two' : '') + '">' + PARTNERS.map(p => `<a class="opt" style="text-decoration:none;color:inherit" target="_blank" rel="sponsored noopener" href="${p.url}" data-partner="${p.k}"><i>${p.e}</i><span><b>${p.t}</b><small>${p.s}</small></span></a>`).join('') + '</div>';
   $('partners').addEventListener('click', e => { const a = e.target.closest('[data-partner]'); if (a) track('trip_p_' + a.dataset.partner); });
   if ('IntersectionObserver' in window) new IntersectionObserver(es => $('bar').classList.toggle('hide', es[es.length - 1].isIntersecting)).observe($('rows'));
 
